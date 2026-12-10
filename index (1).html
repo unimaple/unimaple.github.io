@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>✦共構總集篇✦</title>
+<meta name="claude:search" content="An OC worldbuilding archive page that collects original characters and co-created pairings across several parallel universes. Visitors browse world cards, expand character cards with tags and commissioned art, and search by name or keyword. Light paper background with coral and navy accents, like a fan wiki or character profile collection.">
+<meta name="color-scheme" content="light">
+<meta name="description" content="自家OC世界觀與共構角色總集篇">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-tc@5/chinese-traditional-400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-tc@5/chinese-traditional-700.css">
+<style>
+:root{
+  --paper:#fbf7f2; --card:#ffffff; --ink:#2b2a33; --muted:#7a7480; --line:#ebe3da;
+  --coral:#e2674f; --coral-soft:#fde9e3; --green:#4f9a4a; --green-soft:#e6f3e2;
+  --navy:#2f3a5c; --gold:#d9a400;
+  --serif:"Noto Serif TC","Songti TC","PMingLiU",serif;
+  --sans:-apple-system,"PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.8;font-size:16px;
+  background-image:radial-gradient(circle at 1px 1px, rgba(43,42,51,.06) 1px, transparent 0);background-size:22px 22px}
+a{color:var(--coral)}
+img{max-width:100%;height:auto}
+
+/* hero */
+.hero{position:relative;max-width:1100px;margin:0 auto}
+.cover{display:block;width:100%;aspect-ratio:3/1;object-fit:cover;border-radius:0 0 18px 18px}
+.title-wrap{text-align:center;margin:-38px auto 0;position:relative}
+.title-wrap h1{display:inline-block;margin:0;padding:10px 34px;background:var(--card);border:2px solid var(--ink);
+  border-radius:999px;font-family:var(--serif);font-size:clamp(22px,4.5vw,34px);letter-spacing:.12em;box-shadow:4px 4px 0 var(--coral)}
+
+/* nav */
+nav.top{position:sticky;top:0;z-index:20;background:rgba(251,247,242,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);margin-top:26px}
+nav.top .in{max-width:1000px;margin:0 auto;display:flex;gap:6px;align-items:center;padding:10px 16px;overflow-x:auto;scrollbar-width:none}
+nav.top .in::-webkit-scrollbar{display:none}
+nav.top a{flex:none;text-decoration:none;color:var(--ink);font-size:14px;padding:4px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card)}
+nav.top a:hover{border-color:var(--coral);color:var(--coral)}
+.tools{max-width:1000px;margin:18px auto 0;padding:0 16px;display:flex;gap:8px;flex-wrap:wrap}
+.tools input{color:var(--ink);flex:1;min-width:200px;font:inherit;padding:10px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);outline:none}
+.tools input:focus{border-color:var(--coral)}
+
+#count{width:100%;font-size:13px;color:var(--muted);padding-left:16px;min-height:1em}
+
+main{max-width:1000px;margin:0 auto;padding:10px 16px 80px}
+main > p:first-child{margin-top:24px}
+
+/* headings */
+main h1{font-family:var(--serif);font-size:26px;margin:56px 0 16px;padding-bottom:8px;border-bottom:2px solid var(--ink)}
+main h1::before{content:"◆ ";color:var(--coral)}
+h2.world-title{font-family:var(--serif);font-size:24px;margin:64px 0 12px;padding:14px 20px;background:var(--navy);color:#fff;border-radius:14px;
+  box-shadow:4px 4px 0 var(--coral)}
+h3{font-family:var(--serif)}
+main h1 mark,h2.world-title mark{background:none!important;color:inherit!important;padding:0}
+hr{border:none;border-top:1px dashed var(--line);margin:32px 0}
+
+/* highlights */
+mark{background:none;color:inherit}
+.hl-orange,.hl-orange_background{color:#d9731a;background:none}.hl-brown_background{color:#8b5e3c;background:none}.hl-gray_background{color:var(--muted);background:none}
+.hl-yellow,.hl-gold{color:var(--gold);background:none;font-weight:700}
+.hl-blue{color:#3b6fb6;background:none}.hl-teal{color:#2f8f88;background:none}.hl-gray{color:var(--muted);background:none}
+.hl-brown{color:#8b5e3c;background:none}.hl-red{color:#c8412e;background:none}.hl-purple{color:#7d55b5;background:none}
+.hl-teal_background{background:var(--green-soft);padding:2px 8px;border-radius:6px}
+.hl-yellow_background{color:var(--gold);background:none;font-weight:700}
+.hl-blue_background{color:#3b6fb6;background:none}
+.hl-pink_background{color:#c4507a;background:none}
+.hl-purple_background{color:#7d55b5;background:none}
+.hl-red_background{color:#c8412e;background:none}
+.hl-default,.hl-default_background{background:none}
+.block-color-gray{color:var(--muted)}
+blockquote{margin:6px 0;padding:2px 12px;border-left:3px solid var(--coral);color:var(--muted)}
+
+/* callouts & world grid */
+.grid{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin:16px 0}
+.grid>.callout{flex:0 0 calc((100% - 28px)/3)}
+@media(max-width:900px){.grid>.callout{flex-basis:calc((100% - 14px)/2)}}
+@media(max-width:560px){.grid>.callout{flex-basis:100%}}
+.callout{display:block;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:6px 18px;margin:10px 0}
+.grid .callout{margin:0;transition:transform .15s, box-shadow .15s;border-top:6px solid var(--c, var(--line))}
+.grid .callout:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(0,0,0,.07)}
+.c-teal{--c:#7cc5bd}.c-blue{--c:#8fb2e6}.c-pink{--c:#f0a5bf}.c-yellow{--c:#f1cf63}.c-purple{--c:#b9a0e0}
+.c-red{--c:#ef9a8a}.c-orange{--c:#f3b27a}.c-brown{--c:#c7a17f}.c-green{--c:#9ccc8f}.c-gray{--c:#c9c3bc}.c-default{--c:var(--line)}
+.callout:not(.grid .callout){border-left:6px solid var(--c, var(--line))}
+a.jump{display:inline-block;margin-left:6px;font-size:13px;text-decoration:none;color:#fff!important;background:var(--coral);padding:0 10px;border-radius:999px}
+a.jump *{color:#fff!important}
+
+.cols{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start;margin:16px 0}
+.cols > .col{flex:1 1 260px;min-width:0}
+.cols > .col:first-child figure.pic img{max-height:380px}
+/* toggles */
+.callout details.sub>summary,.callout details.lore>summary{border:none;background:none;padding:6px 0}
+details{margin:8px 0}
+summary{cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+details > div.indented{padding:6px 4px 4px 4px}
+
+details.lore > summary, details.sub > summary{color:var(--navy);font-weight:600;padding:8px 14px;background:var(--card);border:1px dashed var(--navy);border-radius:10px}
+details.lore > summary::before, details.sub > summary::before, details.group > summary::before{content:"▸ ";transition:.2s;display:inline-block}
+details[open].lore > summary::before, details[open].sub > summary::before, details[open].group > summary::before{transform:rotate(90deg)}
+details.lore > div.indented{background:rgba(47,58,92,.04);border-radius:10px;margin-top:6px;padding:8px 16px}
+
+details.group > summary{font-family:var(--serif);font-size:20px;font-weight:700;padding:10px 4px;border-bottom:2px solid var(--line)}
+
+details.card{background:var(--card);border:1.5px solid var(--line);border-radius:14px;margin:10px 0;overflow:hidden;transition:border-color .15s}
+details.card:hover{border-color:#d6c9bc}
+details.card[open]{border-color:var(--coral);box-shadow:0 6px 18px rgba(226,103,79,.12)}
+details.card > summary{position:relative;padding-right:44px!important;display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;padding:12px 16px}
+details.card > summary::after{content:"＋";position:absolute;right:16px;top:12px;color:var(--muted);font-weight:700}
+details.card[open] > summary::after{content:"－";color:var(--coral)}
+details.card > div.indented{padding:4px 18px 16px;border-top:1px dashed var(--line)}
+.badge{color:#fff;background:var(--gold);font-size:12px;width:22px;height:22px;display:inline-grid;place-items:center;border-radius:50%}
+.names{font-family:var(--serif);font-weight:700;font-size:17px}
+.tags{display:flex;flex-wrap:wrap;gap:5px;width:100%}
+.chip{font-size:12.5px;line-height:1.6;padding:1px 9px;border-radius:999px;background:var(--coral-soft);color:#a6402c}
+details.card.star .chip{background:var(--green-soft);color:#3d7a39}
+.hidden{display:none!important}
+
+figure.pic{margin:12px 0;text-align:center}
+figure.pic img{border-radius:10px;max-height:560px;width:auto;box-shadow:0 4px 14px rgba(0,0,0,.08)}
+figure.pic figcaption, figure.pic + p{font-size:13px;color:var(--muted)}
+
+ul,ol{padding-left:1.4em}
+
+#totop{color:var(--ink);position:fixed;right:18px;bottom:18px;width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);background:var(--card);font-size:18px;cursor:pointer;opacity:0;pointer-events:none;transition:.2s;box-shadow:3px 3px 0 var(--coral)}
+#totop.show{opacity:1;pointer-events:auto}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:30px 16px 50px;border-top:1px solid var(--line)}
+
+@media (max-width:600px){
+  body{font-size:15px}
+  .title-wrap{margin-top:-24px}
+  h2.world-title{font-size:20px}
+  details.card > div.indented{padding:4px 12px 14px}
+}
+/* ---- v2 additions ---- */
+.credit{font-size:12px;color:var(--muted);margin:10px 0 0;letter-spacing:.05em}
+details.card,.callout,.supplement,.card.mini{color:var(--ink)}
+
+.intro-box{margin:30px auto 6px;max-width:680px;text-align:center;background:linear-gradient(135deg,#fde9e3,#fff4e6);border:1.5px solid #f3c2b4;border-radius:22px;padding:20px 26px 18px;color:var(--ink)}
+.intro-box .spark{display:block;color:var(--coral);font-size:20px;line-height:1;margin-bottom:6px}
+.intro-box p{margin:2px 0}
+.thanks-wrap{text-align:center;margin:20px 0 10px}
+.thanks{font:inherit;font-weight:700;color:#fff;background:var(--coral);border:none;border-radius:999px;padding:12px 26px;cursor:pointer;box-shadow:0 4px 0 #b9452f;transition:transform .1s,box-shadow .1s}
+.thanks:active{transform:translateY(3px);box-shadow:0 1px 0 #b9452f}
+.thanks .heart{margin-left:6px}
+.fh{position:fixed;left:0;top:0;pointer-events:none;color:#ff8a3d;font-size:var(--s);z-index:60;animation:floatUp 1.2s ease-out forwards}
+@keyframes floatUp{0%{transform:translate(-50%,-50%) scale(.6);opacity:1}100%{transform:translate(calc(-50% + var(--dx)),calc(-50% - var(--dy))) scale(1.15);opacity:0}}
+.note-small{text-align:center;font-size:12.5px;color:var(--muted);margin:6px 0 0}
+
+.subtitle{color:var(--muted);text-align:center}
+.warp{font-weight:700;background:linear-gradient(90deg,#6a5cff,#19b5c9);-webkit-background-clip:text;background-clip:text;color:transparent}
+.supplement{display:block;position:relative;margin:26px 0 10px;padding:18px 20px 10px;border:1.5px dashed #c9bfb3;border-radius:12px;background:rgba(255,255,255,.55);font-size:14.5px}
+.supplement p{margin:4px 0}
+.supp-label{position:absolute;top:-12px;left:16px;background:var(--paper);padding:0 8px;font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.15em}
+
+/* bureau */
+.bureau{padding:10px 0 20px;transition:color .7s}
+main h1.bureau-title{border-bottom-color:currentColor}
+main h1.bureau-title::before{content:none}
+.lw{overflow:hidden;padding-left:2px}
+.lines .line{font-family:var(--serif);font-weight:700;color:#b98a00;margin:10px 0;opacity:0;transform:translateX(-64px);transition:opacity .6s ease,transform .6s ease,color .7s}
+.lines .line.in{opacity:1;transform:none}
+.talk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start;margin-top:26px}
+.talk-left{display:flex;flex-direction:column;align-items:center}
+.luo{max-height:330px;width:auto;filter:drop-shadow(0 6px 18px rgba(0,0,0,.25))}
+.bubble{--bb:#fff;position:relative;width:100%;background:var(--bb);color:var(--ink);border:1.5px solid #b8c3ff;border-radius:16px;padding:12px 18px 10px;margin-top:16px;min-height:96px;transition:background .7s,color .7s}
+.bubble::before{content:"";position:absolute;top:-9px;left:50%;width:16px;height:16px;transform:translateX(-50%) rotate(45deg);background:var(--bb);border-left:1.5px solid #b8c3ff;border-top:1.5px solid #b8c3ff;transition:background .7s}
+.who{font-size:12px;letter-spacing:.15em;font-weight:700;color:#6a78d6}
+.ans p{margin:6px 0}
+.ans .hint{opacity:.6}
+.ans.fade{animation:fadeIn .45s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.ask-label{font-size:14px;opacity:.75;margin:0 0 10px}
+.ask{display:flex;gap:10px;align-items:center;width:100%;min-height:48px;text-align:left;font:inherit;font-weight:600;padding:10px 16px;margin:0 0 10px;border-radius:12px;border:1.5px solid #8fa2ff;background:rgba(143,162,255,.12);color:inherit;cursor:pointer;transition:background .2s,color .2s,transform .15s}
+.ask:hover{transform:translateX(4px)}
+.ask.on{background:#8fa2ff;color:#0b1030}
+.ask .q{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#8fa2ff;color:#0b1030;font-size:12px;flex:none}
+.ask.on .q{background:#0b1030;color:#8fa2ff}
+.go-wrap{text-align:center;margin:40px 0 6px}
+.go{position:relative;overflow:hidden;font:700 18px/1 var(--serif);letter-spacing:.35em;padding:17px 40px 17px 48px;border-radius:12px;border:1.5px solid #7fe3ff;color:#dff8ff;background:linear-gradient(135deg,#1b2a6b,#3a1f6e);box-shadow:0 0 0 4px rgba(127,227,255,.12),0 0 26px rgba(127,227,255,.35);cursor:pointer}
+.go::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);animation:sweep 2.8s infinite}
+@keyframes sweep{0%{left:-60%}55%,100%{left:130%}}
+.go.shake{animation:shake .45s}
+@keyframes shake{0%,100%{transform:none}20%{transform:translate(-4px,1px)}40%{transform:translate(4px,-1px)}60%{transform:translate(-3px,0)}80%{transform:translate(3px,1px)}}
+.go-hint{font-size:14px;color:#9fb0ff;opacity:0;transition:opacity .5s;margin:12px 0 0}
+.go-hint.show{opacity:1}
+
+/* space mode */
+#stars{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity .9s ease;
+  background:
+   radial-gradient(1.3px 1.3px at 12px 18px,#fff 50%,transparent 100%) 0 0/130px 130px,
+   radial-gradient(1px 1px at 80px 95px,#cfe0ff 50%,transparent 100%) 0 0/170px 170px,
+   radial-gradient(1.8px 1.8px at 40px 60px,#fff 50%,transparent 100%) 0 0/260px 260px,
+   radial-gradient(1px 1px at 150px 30px,#ffe9b8 50%,transparent 100%) 0 0/310px 310px,
+   radial-gradient(ellipse at 75% 20%,rgba(120,90,255,.35),transparent 60%),
+   radial-gradient(ellipse at 15% 85%,rgba(40,160,220,.25),transparent 60%),
+   #0b1030;
+  animation:drift 90s linear infinite}
+@keyframes drift{to{background-position:130px 260px,-170px 170px,260px 520px,-310px 310px,0 0,0 0,0 0}}
+body.space #stars{opacity:1}
+#stars::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 60%,rgba(127,227,255,.28),rgba(140,90,255,.22) 55%,transparent 85%);opacity:0;transition:opacity .6s}
+body.warp #stars::after{opacity:1}
+body{transition:background-color .9s}
+body.space main{color:#e6e9ff}
+body.space nav.top{background:rgba(12,16,44,.85);border-color:rgba(255,255,255,.12)}
+body.space .lw{overflow:hidden;padding-left:2px}
+.lines .line{color:#ffd479}
+body.space .bubble{--bb:#1b2150;color:#e6e9ff}
+body.space .who{color:#9fb0ff}
+body.space .notes{color:#d9c2a6}
+body.space .tools2 button{border-color:#e6e9ff}
+main{transition:color .7s}
+
+.notes{margin:12px 0 0;font-size:14px;color:#8b5e3c;transition:color .7s}
+.notes p{margin:4px 0}
+.tools2{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.tools2 button{font:inherit;font-size:14px;color:var(--ink);padding:7px 16px;border-radius:999px;border:1.5px solid var(--ink);background:var(--card);cursor:pointer}
+.tools2 button:hover{background:var(--ink);color:#fff}
+
+/* placeholder (no-content) cards */
+.minigrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;margin:10px 0}
+.card.mini{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center}
+.card.mini .names{font-size:15px;color:#8a8389}
+.card.mini .pending{width:100%;font-size:11.5px;color:#b98a00;letter-spacing:.03em}
+.card.mini .tags{gap:4px}
+.card.mini .chip{font-size:11.5px;padding:0 7px;background:#f2ede7;color:#6f6660}
+.card.mini .badge{width:18px;height:18px;font-size:10px}
+
+@media (max-width:640px){
+  .talk{grid-template-columns:minmax(0,1fr);gap:16px}
+  .luo{max-height:260px}
+  .cover{aspect-ratio:2.3/1;object-position:50% 62%}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .lw{overflow:hidden;padding-left:2px}
+.lines .line{opacity:1;transform:none}
+}
+
+
+/* search results */
+.tools{position:relative}
+#results{position:absolute;left:16px;right:16px;top:52px;z-index:30;max-height:min(60vh,440px);overflow:auto;background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:14px;box-shadow:0 14px 34px rgba(0,0,0,.14);padding:6px}
+.r-item{display:block;width:100%;text-align:left;font:inherit;color:var(--ink);background:none;border:none;border-radius:10px;padding:9px 12px;cursor:pointer}
+.r-item:hover,.r-item.on{background:var(--coral-soft)}
+.r-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.r-name{font-family:var(--serif);font-weight:700}
+.r-star{color:var(--gold);font-size:13px}
+.r-pend{font-size:11px;color:#b98a00;border:1px solid #ecd48a;border-radius:999px;padding:0 6px}
+.r-world{margin-left:auto;font-size:12px;color:var(--muted)}
+.r-tags{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+.r-item b{color:var(--coral)}
+.r-empty{padding:10px 12px;font-size:13px;color:var(--muted)}
+.card.flash{animation:flash 1.8s ease}
+@keyframes flash{0%,40%{box-shadow:0 0 0 4px rgba(226,103,79,.55)}100%{box-shadow:0 0 0 0 rgba(226,103,79,0)}}
+
+/* world background effects */
+#fx{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+#fx-desat,#fx-sand{position:fixed;inset:0;z-index:40;pointer-events:none;opacity:0}
+#fx-desat{background:#808080;mix-blend-mode:saturation}
+#fx-sand{background:#e6d2ad;mix-blend-mode:multiply}
+section.world{display:block}
+</style>
+</head>
+<body>
+<header class="hero">
+  <img class="cover" src="images/img01.webp" alt="">
+  <div class="title-wrap"><h1>✦共構總集篇✦</h1><p class="credit">BANNER 繪師：終淚</p></div>
+</header>
+
+<nav class="top"><div class="in"><a href="#worlds">世界觀</a><a href="#bureau">空間管理局</a><a href="#w-coc">COC</a><a href="#w-glitch">Glitch</a><a href="#w-lucid">Lucid</a><a href="#w-goy">Goy</a><a href="#w-caelum">Caelum</a><a href="#w-chaos">Chaos</a><a href="#w-myth">Myth</a><a href="#w-lirzen">Lirzen</a><a href="#w-valyrian">Valyrian</a><a href="#w-other">其他共構集合</a></div></nav>
+
+<div class="tools">
+  <input id="q" type="search" placeholder="搜尋角色名、tag、關鍵字…" autocomplete="off" aria-controls="results">
+  <div id="results" role="listbox" hidden></div>
+  <div id="count"></div>
+</div>
+
+<main>
+<div class="intro-box"><span class="spark">✦</span><p>整理了自家OC隸屬之世界觀！不過沒有動力整理全部，只好挑與親家們共構的部分先行整理。</p><p>有些尚未整理完敬請期待，也很感謝點進來看的你！</p></div><div class="thanks-wrap"><button class="thanks" id="thanks" type="button">再次感謝和我共構的寶貝們！<span class="heart">♥</span></button></div><p class="note-small">備註：因為設定集在不同時間製作，不一定只有Notion頁面，也有Hack MD或Google文件或噗浪串</p><hr id="322a4d02-e2e8-808b-a2e9-e78220ded1e0"/><h1 id="worlds">世界觀總集合</h1><p class="subtitle">（互為不同平行宇宙，透過特定<span class="warp">空間跳躍科技</span>，可實現往返穿梭不同世界觀）</p><div class="grid" id="312a4d02-e2e8-80e7-a8a4-e161bce63f1a"><aside class="callout c-teal" id="312a4d02-e2e8-8085-878d-c3123587964c"><div><p><strong>【COC 克蘇魯神話】</strong><mark class="hl-blue"><strong><a class="jump" href="#w-coc">詳細</a></strong></mark></p><blockquote class="block-color-gray" id="312a4d02-e2e8-80a4-9ebb-f4faf02f18fe">多為跑團角卡，非原創</blockquote><p>『不可名狀的存在注視著，你用什麼和命運抗衡？』</p></div></aside><aside class="callout c-blue" id="312a4d02-e2e8-8060-80b9-fd8192adf6c3"><div><p><strong>【Caelum 天空】</strong><mark class="hl-blue"><strong><a class="jump" href="#w-caelum">詳細</a></strong></mark></p><blockquote class="block-color-gray" id="312a4d02-e2e8-8012-aeef-e5c9747f1c04">跨越光年的星際旅行</blockquote><p>『我們平等地被藍色包裹、科技終究始於人性。』</p></div></aside><aside class="callout c-pink" id="312a4d02-e2e8-8047-a1a4-c42b538153ec"><div><p><strong>【Myth 神話】</strong><mark class="hl-blue"><strong><a class="jump" href="#w-myth">詳細</a></strong></mark></p><blockquote class="block-color-gray" id="312a4d02-e2e8-8063-868b-ec114b01061b">神話眷顧的輕盈日常</blockquote><p>『萬物皆有神明守護。』</p></div></aside><aside class="callout c-yellow" id="312a4d02-e2e8-80c0-92c9-edf162d8dad5"><div><p><strong>【Glitch 微波】</strong><mark class="hl-blue"><strong><a class="jump" href="#w-glitch">詳細</a></strong></mark></p><blockquote class="block-color-gray" id="312a4d02-e2e8-8094-b27e-ecb1b8680c57">奇跡偶生的繁忙人世</blockquote><p>『熙熙攘攘的城市中，難免有幾個較為特別的……？』</p></div></aside><aside class="callout c-red" id="312a4d02-e2e8-805a-a529-faa9dde26a1a"><div><p><strong>【Chaos 錯序】</strong><mark class="hl-blue"><strong><a class="jump" href="#w-chaos">詳細</a></strong></mark></p><blockquote class="block-color-gray" id="312a4d02-e2e8-8056-868d-ea8bda8ebcbc">熵增錯序的怪事集合</blockquote><p>『叼著吐司上學路上，被外星人綁架也是有可能的吧。』</p></div></aside><aside class="callout c-brown" id="312a4d02-e2e8-80b4-942b-e9b755e37433"><div><p><strong>【Lirzen 黎爾岑】</strong><mark class="hl-blue"><strong><a class="jump" href="#w-lirzen">詳細</a></strong></mark></p><blockquote class="block-color-gray" id="312a4d02-e2e8-80ad-8c18-e1e5bddca5d0">荒蕪踏足的終焉末日</blockquote><p>『這裡是被時間遺忘的星球。』</p></div></aside><aside class="callout c-purple" id="312a4d02-e2e8-8090-8c53-cb0c91a51cf7"><div><p><strong>【Lucid Dream 清醒夢】</strong><mark class="hl-blue"><strong><a class="jump" href="#w-lucid">詳細</a></strong></mark></p><blockquote class="block-color-gray" id="312a4d02-e2e8-8088-aa7b-f70f0c7c19d9">夢境簇擁的奇妙物語</blockquote><p>『墜入夢境窺探命運的孩子們隸屬於此。』</p></div></aside><aside class="callout c-orange" id="312a4d02-e2e8-80a2-8e42-e2f4d495ca8f"><div><p><strong>【Goy 異邦】</strong><mark class="hl-blue"><strong><a class="jump" href="#w-goy">詳細</a></strong></mark></p><blockquote class="block-color-gray" id="312a4d02-e2e8-8054-8abb-cd3b6cc192c9">幻想異世的發源之地</blockquote><p>『飲下魔女的藥水，踏上討伐魔王的征途。』</p></div></aside><aside class="callout c-gray" id="312a4d02-e2e8-80dc-910e-efcb2c2f15ca"><div><p><strong>【Valyrian 瓦雷利亞】</strong><mark class="hl-blue"><strong><a class="jump" href="#w-valyrian">詳細</a></strong></mark></p><blockquote class="block-color-gray" id="312a4d02-e2e8-8031-badf-d094a1416c62">概率極端的戲劇沙盤</blockquote><p>『一切皆有可能發生。』</p></div></aside></div><aside class="supplement" id="312a4d02-e2e8-8070-91bf-cb700f0b906e"><span class="supp-label">補充說明</span><div><p><strong>【其餘零散部分】</strong>：二十世紀初歐洲、核爆末世、修仙武俠、架空王朝、都市日常、企劃、現有作品之OC</p><p><strong>【能接觸空間跳躍技術之設定】</strong>：空間管理局、妖怪管理局（此為蝦蝦家設定）</p><p><mark class="hl-blue"><a class="jump" href="#bureau">詳細</a></mark></p></div></aside><hr id="313a4d02-e2e8-8055-ac1e-f410d6d94a33"/><section class="bureau" id="bureau">
+<h1 class="bureau-title">✦ 歡迎來到空間管理局</h1>
+<div class="lines"><div class="lw"><p class="line">『啊，你好，你是這次要進行空間跳躍的特工嗎？』</p></div><div class="lw"><p class="line">『好的，我看看……你有總管的批准文件、也和資訊組確認過情報內容，內勤人員排班正確、外勤人員也正好都接受了派遣。那麼，我們走吧？』</p></div><div class="lw"><p class="line">『抱歉，忘記自我介紹了！我是機動組組長，落羽松。有什麼問題都可以詢問哦。』</p></div></div>
+<div class="talk">
+<div class="talk-left">
+<img alt="機動組組長 落羽松" class="luo" loading="lazy" src="images/img02.webp"/>
+<div aria-live="polite" class="bubble"><span class="who">落羽松</span><div class="ans" id="ans"><p class="hint">（點選問題問問看吧！）</p></div></div>
+</div>
+<div class="talk-right"><p class="ask-label">想問落羽松先生什麼呢？</p><button class="ask" data-i="0" type="button"><span class="q">Q</span>關於空間管理局的職責？</button><button class="ask" data-i="1" type="button"><span class="q">Q</span>關於空間管理局的成員介紹？</button><button class="ask" data-i="2" type="button"><span class="q">Q</span>落羽松先生來自哪一個宇宙呢？</button></div>
+</div>
+<template id="ans0"><p>基於這浩瀚的星系內有多重宇宙空間的存在，那就會需要一個管理不同宇宙次元空間的組織對吧？我們就是這樣的存在。掌握並管控著空間跳躍技術，也積極網羅人才。</p><p>如果有什麼跨越宇宙的意外就交給我們吧？</p></template><template id="ans1"><p>那先介紹部門好了。<strong>空間組</strong>又稱為總管，包含局長、副局長、重要幹部，以及少數擁有空間跳躍能力的成員。<br/><strong>機動組</strong>，我所屬的組別，是接受任務派遣……其實主要是處理瑣事呢、哈哈。</p><p><strong>資訊組</strong>主要為提供和彙整情報。其實資訊組只有一個人、啊，也不能說人，詳細的待會再說吧。</p><p><strong>內勤和外勤人員</strong>負責後勤或者出差，有時也擔任和其他組織交流的橋樑。</p><p>至於人員可多呢，這是<a href="https://www.notion.so/313a4d02e2e880aeb3eed99f2465642e" rel="noopener" target="_blank">成員名單</a>，有空可以參考看看。</p></template><template id="ans2"><p>我來自Glitch哦，是相較之下很和平的世界呢。</p><p>啊，你說令窗先生和卓栩同學嗎？對，是我的朋友，如果見到他們、方便的話可以幫我打個招呼。麻煩你了。</p></template>
+<div class="go-wrap"><button class="go" id="go" type="button"><span>請出發吧</span></button><p class="go-hint" id="go-hint">（請直接往下滑閱覽）</p></div>
+</section><hr id="313a4d02-e2e8-8086-a5d9-fc53c5f1fb3a"/><div class="notes"><p>※ 以下為世界觀以及涵蓋之角色，點選「＋」符號可以個別展開！</p><p>※ 有 ★ 記號者設定整理得較為完整（翻譯：圖比較多）</p><div class="tools2"><button id="openAll" type="button">全部展開</button><button id="closeAll" type="button">全部收合</button></div></div><section class="world" data-fx="coc"><h2 class="world-title" id="w-coc"><mark class="hl-default_background"><strong>✦ </strong></mark><mark class="hl-teal_background"><strong>COC 克蘇魯神話</strong></mark></h2><details class="lore"><summary>『不可名狀的存在注視著，你用什麼和命運抗衡？』<mark class="hl-gray">（詳細可展開）</mark></summary><div class="indented"><aside class="callout c-default" id="39da4d02-e2e8-80b1-9fda-e1761d72a867"><div><p><mark class="hl-default"><mark class="hl-default_background">源自於洛克克拉夫特的小說系列以及風格相似的小說作品組成，統稱為克蘇魯神話（Call of Cthulhu）的世界觀。</mark></mark></p><p><mark class="hl-default"><mark class="hl-default_background">人類並非世界的唯一智慧生命體，宇宙實際上充滿一些強大、不可名狀且對人類毫無憐憫之心的異界神靈（如舊日支配者）所主宰。科學與文明只是覆蓋在瘋狂邊緣的薄紗，當平凡的普通人（探索者）接觸到超自然禁忌知識時，往往會因為無法理解宇宙真相而陷入發狂或毀滅。</mark></mark></p><p><mark class="hl-default"><mark class="hl-default_background">是關於「在不可避免的崩壞中延緩末日」的故事。探索者的努力通常無法徹底消滅威脅，僅能在潛伏的異狀中，勉強守護住短暫且脆弱的日常。</mark></mark></p><p><mark class="hl-default"><mark class="hl-default_background">認知即瘋狂，好奇心足以喪命，而人類在星辰位移面前渺小如塵埃。</mark></mark></p></div></aside></div></details><blockquote id="313a4d02-e2e8-8044-9185-d88564bd4191"><mark class="hl-teal">日常．城市．超現實．法術．神話生物．人類為主</mark></blockquote><details class="card star" data-search="★【Cacti Flower】：KP設，與我的關係人"><summary><span class="badge">★</span><span class="names">Cacti Flower</span><span class="tags"><span class="chip">KP設，與我的關係人</span></span></summary><div class="indented"><p><mark class="hl-teal_background"><a href="https://www.notion.so/322a4d02e2e880008788ccbc5e5672c4" rel="noopener" target="_blank">詳細設定請點我！</a></mark></p><figure class="pic"><a href="images/img03.webp" rel="noopener" target="_blank"><img alt="繪：貓魚" loading="lazy" src="images/img03.webp"/></a><figcaption>繪：貓魚</figcaption></figure></div></details><details class="group"><summary>臺灣角色</summary><div class="indented"><details class="card star" data-search="★【青鳥 &amp; 瑀虹 &amp; 黑松】：現代、動物園規則怪談、摯友三人組、BE"><summary><span class="badge">★</span><span class="names">青鳥 &amp; 瑀虹 &amp; 黑松</span><span class="tags"><span class="chip">現代</span><span class="chip">動物園規則怪談</span><span class="chip">摯友三人組</span><span class="chip">BE</span></span></summary><div class="indented"><p><mark class="hl-teal_background"><a href="https://hackmd.io/@N2H4Q1c4QsKO2Kn3KX7w_A/SJDHSDn3A" rel="noopener" target="_blank">詳細設定請點我！</a></mark></p><figure class="pic"><a href="images/img04.webp" rel="noopener" target="_blank"><img alt="" loading="lazy" src="images/img04.webp"/></a></figure></div></details><details class="card star" data-search="★【曉夜 &amp; 蕭漾】：現代、強強、黑道與調查員、初戀、破鏡重圓"><summary><span class="badge">★</span><span class="names">曉夜 &amp; 蕭漾</span><span class="tags"><span class="chip">現代</span><span class="chip">強強</span><span class="chip">黑道與調查員</span><span class="chip">初戀</span><span class="chip">破鏡重圓</span></span></summary><div class="indented"><p><mark class="hl-teal_background"><a href="https://www.notion.so/2e9a4d02e2e8805b8814fffdbbed61a5" rel="noopener" target="_blank">詳細設定請點我！</a></mark></p><figure class="pic"><a href="images/img05.webp" rel="noopener" target="_blank"><img alt="繪：小眠" loading="lazy" src="images/img05.webp"/></a><figcaption>繪：小眠</figcaption></figure></div></details><details class="card star" data-search="★【程榞 &amp; 沈明暗】：現代、炮友、上司下屬、黑道組織行政組、一方臥底、歲月靜好"><summary><span class="badge">★</span><span class="names">程榞 &amp; 沈明暗</span><span class="tags"><span class="chip">現代</span><span class="chip">炮友</span><span class="chip">上司下屬</span><span class="chip">黑道組織行政組</span><span class="chip">一方臥底</span><span class="chip">歲月靜好</span></span></summary><div class="indented"><p><mark class="hl-teal_background"><a href="https://www.notion.so/345a4d02e2e88095bf20dd6780def36e" rel="noopener" target="_blank">詳細設定請點我！</a></mark></p><figure class="pic"><a href="images/img06.webp" rel="noopener" target="_blank"><img alt="繪：旭" loading="lazy" src="images/img06.webp"/></a><figcaption>繪：旭</figcaption></figure></div></details><details class="card star" data-search="★【蔡安綻 &amp; 裴清漫】：現代、雙教師、一見鍾情、公民與歷史"><summary><span class="badge">★</span><span class="names">蔡安綻 &amp; 裴清漫</span><span class="tags"><span class="chip">現代</span><span class="chip">雙教師</span><span class="chip">一見鍾情</span><span class="chip">公民與歷史</span></span></summary><div class="indented"><p><mark class="hl-teal_background"><a href="https://www.notion.so/311a4d02e2e880bebf90d29dc9c330f3" rel="noopener" target="_blank">詳細設定請點我！</a></mark></p><figure class="pic"><a href="images/img07.webp" rel="noopener" target="_blank"><img alt="繪：麥片李子" loading="lazy" src="images/img07.webp"/></a><figcaption>繪：麥片李子</figcaption></figure></div></details><details class="card star" data-search="★【序遲 ＆ 唯命】：現代、動漫Coser、雙向救贖、用命運中的紅線絆倒別人的靈魂伴侶"><summary><span class="badge">★</span><span class="names">序遲 ＆ 唯命</span><span class="tags"><span class="chip">現代</span><span class="chip">動漫Coser</span><span class="chip">雙向救贖</span><span class="chip">用命運中的紅線絆倒別人的靈魂伴侶</span></span></summary><div class="indented"><p><mark class="hl-teal_background"><a href="https://www.notion.so/2ef2a257de8280a2893fdf2b29a7deb1" rel="noopener" target="_blank">詳細設定請點我！</a></mark></p><figure class="pic"><a href="images/img08.webp" rel="noopener" target="_blank"><img alt="繪師：小雪" loading="lazy" src="images/img08.webp"/></a><figcaption>繪師：小雪</figcaption></figure></div></details><div class="minigrid"><div class="card star mini" data-search="★【江川煙 ＆ 江川草】：現代、兄弟骨科、師生"><span class="pending">尚未整理完畢，敬請期待！</span><span class="badge">★</span><span class="names">江川煙 ＆ 江川草</span><span class="tags"><span class="chip">現代</span><span class="chip">兄弟骨科</span><span class="chip">師生</span></span></div><div class="card star mini" data-search="★【靳示演 ＆ 靳河灰】：現代、偽骨科、愛狗人士與狗、八兄妹、輕鬆搞笑"><span class="pending">尚未整理完畢，敬請期待！</span><span class="badge">★</span><span class="names">靳示演 ＆ 靳河灰</span><span class="tags"><span class="chip">現代</span><span class="chip">偽骨科</span><span class="chip">愛狗人士與狗</span><span class="chip">八兄妹</span><span class="chip">輕鬆搞笑</span></span></div><div class="card mini" data-search="【向陌途 &amp; 晝舫】：現代、離婚夫妻、遺憾"><span class="pending">尚未整理完畢，敬請期待！</span><span class="names">向陌途 &amp; 晝舫</span><span class="tags"><span class="chip">現代</span><span class="chip">離婚夫妻</span><span class="chip">遺憾</span></span></div><div class="card mini" data-search="【程蕨 &amp; 百樂】：現代、前任舊情、但不會復合"><span class="pending">尚未整理完畢，敬請期待！</span><span class="names">程蕨 &amp; 百樂</span><span class="tags"><span class="chip">現代</span><span class="chip">前任舊情</span><span class="chip">但不會復合</span></span></div><div class="card mini" data-search="【魏琴 &amp; 十泉】：現代、小姐與執事、Dom&amp;Sub、偵探與忠犬、GB"><span class="pending">尚未整理完畢，敬請期待！</span><span class="names">魏琴 &amp; 十泉</span><span class="tags"><span class="chip">現代</span><span class="chip">小姐與執事</span><span class="chip">Dom&amp;Sub</span><span class="chip">偵探與忠犬</span><span class="chip">GB</span></span></div><div class="card mini" data-search="【卓杭 &amp; §§】：現代、信徒與邪神、■■■■■"><span class="pending">尚未整理完畢，敬請期待！</span><span class="names">卓杭 &amp; §§</span><span class="tags"><span class="chip">現代</span><span class="chip">信徒與邪神</span><span class="chip">■■■■■</span></span></div><div class="card mini" data-search="【簡茶倌 &amp; 汴戶仁】：現代、職業同名字、同時也是雙罪犯、史密斯夫夫"><span class="pending">尚未整理完畢，敬請期待！</span><span class="names">簡茶倌 &amp; 汴戶仁</span><span class="tags"><span class="chip">現代</span><span class="chip">職業同名字</span><span class="chip">同時也是雙罪犯</span><span class="chip">史密斯夫夫</span></span></div><div class="card mini" data-search="【偉哲 &amp; 志帆】：現代、花蓮、幫派老大與臥底、背叛和毀滅"><span class="pending">尚未整理完畢，敬請期待！</span><span class="names">偉哲 &amp; 志帆</span><span class="tags"><span class="chip">現代</span><span class="chip">花蓮</span><span class="chip">幫派老大與臥底</span><span class="chip">背叛和毀滅</span></span></div><div class="card mini" data-search="【溫懷瑾 &amp; 梁愈】：一夜情轉包養、精心設計的觸碰但是趁機摸走錢包、年齡差"><span class="pending">尚未整理完畢，敬請期待！</span><span class="names">溫懷瑾 &amp; 梁愈</span><span class="tags"><span class="chip">一夜情轉包養</span><span class="chip">精心設計的觸碰但是趁機摸走錢包</span><span class="chip">年齡差</span></span></div></div></div></details><details class="group"><summary>日本角色</summary><div class="indented"><details class="card star" data-search="★【SEC】：現代、秘密警察組織（內有成員與CP單獨設定集！）"><summary><span class="badge">★</span><span class="names">SEC</span><span class="tags"><span class="chip">現代</span><span class="chip">秘密警察組織（內有成員與CP單獨設定集！）</span></span></summary><div class="indented"><aside class="callout c-gray" id="32ea4d02-e2e8-8089-9cf1-e24f4e602e3e"><div><p><strong>「SEC」——各國都有分隊的國際警察組織，和政府有秘密合作。</strong></p><p><strong>名字取security, secure, second的含意：分秒必爭的救援與維安。</strong></p><p><strong>基本上會奉美國總部命令追查樓下那個犯罪組織，以及接下政府發來的指示協助各區警察辦案等等。其他國家會叫做「分隊」，例如是日本的話，就會有日本分隊隊長跟隊員。人不太多，會傾向以一個大家都各有所長的小隊為主組成。</strong></p></div></aside><details class="sub"><summary>SEC全體成員</summary><div class="indented"><details class="sub"><summary>日本分隊——（又稱調色盤）（開玩笑的）</summary><div class="indented"><p><mark class="hl-teal">【隊長/調查】一色 墨冥<br/>【副隊/鑑識】染野 蒼緒<br/>【機動】火野 燦<br/>【機動】鳥居 和彥<br/>【機動】片柳 吾橙<br/>【特勤/科技鑑識】海原 茶太<br/>【特勤】栗 知史<br/>【潛伏】細雪 冬藏（已歿）<br/>【資料/策略】初鹿野 清流<br/>【兵器】萩眠<br/>【內勤/鑑識】似鳥 灰里<br/>【藝術/鑑識】酒卷 兮<br/>【財務】翠玉 白綵</mark></p><p><mark class="hl-teal">【前隊長】後藤 刻</mark></p></div></details></div></details><details class="card star" data-search="★【一色墨冥 ＆ 染野蒼緒】：隊長與副隊、多年交情、大人系戀愛（還沒談）"><summary><span class="badge">★</span><span class="names">一色墨冥 ＆ 染野蒼緒</span><span class="tags"><span class="chip">隊長與副隊</span><span class="chip">多年交情</span><span class="chip">大人系戀愛（還沒談）</span></span></summary><div class="indented"><p><mark class="hl-teal_background"><a href="https://www.notion.so/3bba4d02e2e8808bb460e8adc315d0ff" rel="noopener" target="_blank">詳細設定請點我！</a></mark></p><figure class="pic"><a href="images/img09.webp" rel="noopener" target="_blank"><img alt="繪：阿猴，新年兩個人換唐裝！好好看！" loading="lazy" src="images/img09.webp"/></a><figcaption>繪：阿猴，新年兩個人換唐裝！好好看！</figcaption></figure></div></details><details class="card star" data-search="★【栗知史 ＆ 海原茶太】：不知道彼此是同事的已婚夫夫、DK摯友戀情、墨鏡"><summary><span class="badge">★</span><span class="names">栗知史 ＆ 海原茶太</span><span class="tags"><span class="chip">不知道彼此是同事的已婚夫夫</span><span class="chip">DK摯友戀情</span><span class="chip">墨鏡</span></span></summary><div class="indented"><p><mark class="hl-teal_background"><a href="https://www.notion.so/2ef2a257de8280af9b9fd58b0e12497b" rel="noopener" target="_blank">詳細設定請點我！</a></mark></p><figure class="pic"><a href="images/img10.webp" rel="noopener" target="_blank"><img alt="繪師：Ha Zo，感謝蝦蝦委託！" loading="lazy" src="images/img10.webp"/></a><figcaption>繪師：Ha Zo，感謝蝦蝦委託！</figcaption></figure></div></details><details class="card star" data-search="★【初鹿野清流 ＆ 萩眠】：電波系純愛、前任關係、神明與小外星人"><summary><span class="badge">★</span><span class="names">初鹿野清流 ＆ 萩眠</span><span class="tags"><span class="chip">電波系純愛</span><span class="chip">前任關係</span><span class="chip">神明與小外星人</span></span></summary><div class="indented"><p><mark class="hl-teal_background"><a href="https://www.notion.so/3b7300bd34cc80d7bdbedb53d0cc8792" rel="noopener" target="_blank">詳細設定請點我！</a></mark><mark class="hl-teal_background">（謝謝清流的親媽協助整理）</mark></p></div></details></div></details><details class="card star" data-search="★【EXPO】：現代、地下犯罪組織（內有成員與CP單獨設定集！）"><summary><span class="badge">★</span><span class="names">EXPO</span><span class="tags"><span class="chip">現代</span><span class="chip">地下犯罪組織（內有成員與CP單獨設定集！）</span></span></summary><div class="indented"><aside class="callout c-gray" id="32ea4d02-e2e8-80a7-9674-fe6d3c9bc022"><div><p><strong>「EXPO」——各國都有分部的地下犯罪組織，和政府有秘密合作。</strong></p><p><strong>名字是博覽會的意思，不過同時也跟爆炸的exploded以及曝光、放射物exposure有點相近。其他國家會叫做「分部」，例如是日本的話，就會有日本分部部長和部員。有分層和分級但理所當然地不像政府組織這麼嚴謹。</strong></p></div></aside><details class="sub"><summary>EXPO全體成員</summary><div class="indented"><details class="sub"><summary>日本分部——（又稱中式餐廳）（開玩笑的）</summary><div class="indented"><p><mark class="hl-teal">【部長】問鼎 太封<br/>【部長秘書】纖天 夏<br/>【爆破】八方 云寂<br/>【恐攻小組組長】李宴<br/>【情報收集】四海 遊龍<br/>【毒藥研究/後勤補給】椿 水禟<br/>【機動/處決】電電 星輝<br/>【詐欺】丹青 一鳩<br/>【會計】翠玉 白綵</mark></p><p><mark class="hl-teal">【其他】比薩．哈特（前部長，已經死亡）<br/>【其他】鈴 亞當莉（現前現在半退組織、在外面有新組合）</mark></p></div></details><details class="sub"><summary>美國分部——</summary><div class="indented"></div></details></div></details><details class="card star" data-search="★【問鼎太封 ＆ 纖天夏】：部長與秘書、青梅竹馬、貓貓狗狗純愛"><summary><span class="badge">★</span><span class="names">問鼎太封 ＆ 纖天夏</span><span class="tags"><span class="chip">部長與秘書</span><span class="chip">青梅竹馬</span><span class="chip">貓貓狗狗純愛</span></span></summary><div class="indented"><p><mark class="hl-teal_background">詳細設定請點我！</mark></p><figure class="pic"><a href="images/img11.webp" rel="noopener" target="_blank"><img alt="繪師：陸鹿" loading="lazy" src="images/img11.webp"/></a><figcaption>繪師：陸鹿</figcaption></figure></div></details><details class="card star" data-search="★【八方云寂 ＆ 四海遊龍】：年齡差養父子、安靜與吵鬧組合、CB向"><summary><span class="badge">★</span><span class="names">八方云寂 ＆ 四海遊龍</span><span class="tags"><span class="chip">年齡差養父子</span><span class="chip">安靜與吵鬧組合</span><span class="chip">CB向</span></span></summary><div class="indented"><p><mark class="hl-teal_background">詳細設定請點我！</mark></p><figure class="pic"><a href="images/img12.webp" rel="noopener" target="_blank"><img alt="繪師：淺講" loading="lazy" src="images/img12.webp"/></a><figcaption>繪師：淺講</figcaption></figure></div></details></div></details><details class="card star" data-search="★【米津雫 ＆ 深井冰 ＆ 相生浮心 ＆ 迫水蓮】：現代、神經病宇宙、四角戀"><summary><span class="badge">★</span><span class="names">米津雫 ＆ 深井冰 ＆ 相生浮心 ＆ 迫水蓮</span><span class="tags"><span class="chip">現代</span><span class="chip">神經病宇宙</span><span class="chip">四角戀</span></span></summary><div class="indented"><p><mark class="hl-teal_background"><a href="https://www.notion.so/2ef2a257de8280afb99cd403056586a8" rel="noopener" target="_blank">詳細設定請點我！</a></mark></p></div></details><details class="card star" data-search="★【金魚彩暉 ＆ 喜多嶋伊吹】：現代、偵探警察、創傷、失憶重逢、純愛"><summary><span class="badge">★</span><span class="names">金魚彩暉 ＆ 喜多嶋伊吹</span><span class="tags"><span class="chip">現代</span><span class="chip">偵探警察</span><span class="chip">創傷</span><span class="chip">失憶重逢</span><span class="chip">純愛</span></span></summary><div class="indented"><p><mark class="hl-teal_background"><a href="https://www.notion.so/2ef2a257de8280c78e9cde07c2157360" rel="noopener" target="_blank">詳細設定請點我！</a></mark></p><figure class="pic"><a href="images/img13.webp" rel="noopener" target="_blank"><img alt="繪師：澄冥月，感謝蝦蝦委託！" loading="lazy" src="images/img13.webp"/></a><figcaption>繪師：澄冥月，感謝蝦蝦委託！</figcaption></figure></div></details><details class="card star" data-search="★【紀之定夜霧 &amp; 小茶野真晝】：現代、雙偵探、競爭對手兼摯友、反差型貓系犬系"><summary><span class="badge">★</span><span class="names">紀之定夜霧 &amp; 小茶野真晝</span><span class="tags"><span class="chip">現代</span><span class="chip">雙偵探</span><span class="chip">競爭對手兼摯友</span><span class="chip">反差型貓系犬系</span></span></summary><div class="indented"><p><mark class="hl-teal_background">詳細設定請點我！</mark></p><figure class="pic"><a href="images/img14.webp" rel="noopener" target="_blank"><img alt="繪師：阿猴，好好看的謝謝阿猴TT" loading="lazy" src="images/img14.webp"/></a><figcaption>繪師：阿猴，好好看的謝謝阿猴TT</figcaption></figure></div></details><div class="minigrid"><div class="card star mini" data-search="★【朧深真理 &amp; 閻願晴】：現代、單方死亡、雙重人格、法醫與禮儀師、BE"><span class="pending">尚未整理完畢，敬請期待！</span><span class="badge">★</span><span class="names">朧深真理 &amp; 閻願晴</span><span class="tags"><span class="chip">現代</span><span class="chip">單方死亡</span><span class="chip">雙重人格</span><span class="chip">法醫與禮儀師</span><span class="chip">BE</span></span></div><div class="card star mini" data-search="★【初見百書 &amp; 古吟椿】：現代、單戀、有毒關係、書籍、BE"><span class="pending">尚未整理完畢，敬請期待！</span><span class="badge">★</span><span class="names">初見百書 &amp; 古吟椿</span><span class="tags"><span class="chip">現代</span><span class="chip">單戀</span><span class="chip">有毒關係</span><span class="chip">書籍</span><span class="chip">BE</span></span></div><div class="card star mini" data-search="★【曰旦、容冶、榊縛鶯】：現代、天主教教會、神父道士修女、特殊生平"><span class="pending">尚未整理完畢，敬請期待！</span><span class="badge">★</span><span class="names">曰旦、容冶、榊縛鶯</span><span class="tags"><span class="chip">現代</span><span class="chip">天主教教會</span><span class="chip">神父道士修女</span><span class="chip">特殊生平</span></span></div></div><details class="card star" data-search="★【九頭龍神鬼 &amp; 大道寺桀臣】：現代、少年跳摯友、DK羈絆"><summary><span class="badge">★</span><span class="names">九頭龍神鬼 &amp; 大道寺桀臣</span><span class="tags"><span class="chip">現代</span><span class="chip">少年跳摯友</span><span class="chip">DK羈絆</span></span></summary><div class="indented"><p><mark class="hl-teal_background"><a href="https://www.notion.so/2ef300bd34cc8060a2e6fc7ea56fb54e" rel="noopener" target="_blank">詳細設定請點我！</a></mark><mark class="hl-teal_background">（謝謝神鬼的親媽協助整理）</mark></p><figure class="pic"><a href="images/img15.webp" rel="noopener" target="_blank"><img alt="繪師：Slime，感謝午餐委託！" loading="lazy" src="images/img15.webp"/></a><figcaption>繪師：Slime，感謝午餐委託！</figcaption></figure></div></details><details class="card star" data-search="★【早乙女二 &amp; 千果園恋春】：現代、單方追求、雙向初戀、暴力男與女裝男"><summary><span class="badge">★</span><span class="names">早乙女二 &amp; 千果園恋春</span><span class="tags"><span class="chip">現代</span><span class="chip">單方追求</span><span class="chip">雙向初戀</span><span class="chip">暴力男與女裝男</span></span></summary><div class="indented"><p><mark class="hl-teal_background"><a href="https://www.notion.so/362300bd34cc80679bc5f2d0ff2bbdb7" rel="noopener" target="_blank">詳細設定請點我！</a></mark><mark class="hl-teal_background">（謝謝二的親媽協助整理）</mark></p><figure class="pic"><a href="images/img16.webp" rel="noopener" target="_blank"><img alt="繪｜Fu Lin，戀春第一次見到二" loading="lazy" src="images/img16.webp"/></a><figcaption>繪｜Fu Lin，戀春第一次見到二</figcaption></figure><figure class="pic"><a href="images/img17.webp" rel="noopener" target="_blank"><img alt="繪｜西南，二第一次看見戀春" loading="lazy" src="images/img17.webp"/></a><figcaption>繪｜西南，二第一次看見戀春</figcaption></figure></div></details><details class="card star" data-search="★【九頭龍天道 &amp; 黑羽杏花】：現代、默契十足青梅竹馬、單方面歡喜冤家（？）"><summary><span class="badge">★</span><span class="names">九頭龍天道 &amp; 黑羽杏花</span><span class="tags"><span class="chip">現代</span><span class="chip">默契十足青梅竹馬</span><span class="chip">單方面歡喜冤家（？）</span></span></summary><div class="indented"><p><mark class="hl-teal_background"><a href="https://www.notion.so/3b7300bd34cc80a985ebec97be1e8c6e" rel="noopener" target="_blank">詳細設定請點我！</a></mark><mark class="hl-teal_background">（謝謝天道的親媽協助整理）</mark></p><figure class="pic"><a href="images/img18.webp" rel="noopener" target="_blank"><img alt="繪師：棠狐奴" loading="lazy" src="images/img18.webp"/></a><figcaption>繪師：棠狐奴</figcaption></figure></div></details><div class="minigrid"><div class="card star mini" data-search="★【海苔清冴 &amp; 五鬼作千暁】：現代、凶宅洗屋師、電玩遊戲、網友"><span class="pending">尚未整理完畢，敬請期待！</span><span class="badge">★</span><span class="names">海苔清冴 &amp; 五鬼作千暁</span><span class="tags"><span class="chip">現代</span><span class="chip">凶宅洗屋師</span><span class="chip">電玩遊戲</span><span class="chip">網友</span></span></div><div class="card star mini" data-search="★【星崎宙薇 &amp; 琴川律歌】：現代、競爭對手、小提琴天才、紅薔薇與白死神"><span class="pending">尚未整理完畢，敬請期待！</span><span class="badge">★</span><span class="names">星崎宙薇 &amp; 琴川律歌</span><span class="tags"><span class="chip">現代</span><span class="chip">競爭對手</span><span class="chip">小提琴天才</span><span class="chip">紅薔薇與白死神</span></span></div></div><details class="card star" data-search="★【黛延危 &amp; 黛若林】：現代、兄妹情深、機械義肢、醫師與偵探、母系家族"><summary><span class="badge">★</span><span class="names">黛延危 &amp; 黛若林</span><span class="tags"><span class="chip">現代</span><span class="chip">兄妹情深</span><span class="chip">機械義肢</span><span class="chip">醫師與偵探</span><span class="chip">母系家族</span></span></summary><div class="indented"><p><mark class="hl-teal_background"><a href="https://www.notion.so/34ba4d02e2e8807bad6ed5b2b6417655" rel="noopener" target="_blank">詳細設定請點我！</a></mark></p><figure class="pic"><a href="images/img19.webp" rel="noopener" target="_blank"><img alt="繪師：塵慕" loading="lazy" src="images/img19.webp"/></a><figcaption>繪師：塵慕 </figcaption></figure></div></details><div class="minigrid"><div class="card star mini" data-search="★【間宮燈火 &amp; 天川束暉】：現代、超級摯友、拉麵"><span class="pending">尚未整理完畢，敬請期待！</span><span class="badge">★</span><span class="names">間宮燈火 &amp; 天川束暉</span><span class="tags"><span class="chip">現代</span><span class="chip">超級摯友</span><span class="chip">拉麵</span></span></div><div class="card star mini" data-search="★【葵霞舞 &amp; （）】：現代、青春少年少女、雙公眾人物"><span class="pending">尚未整理完畢，敬請期待！</span><span class="badge">★</span><span class="names">葵霞舞 &amp; （）</span><span class="tags"><span class="chip">現代</span><span class="chip">青春少年少女</span><span class="chip">雙公眾人物</span></span></div></div><details class="card star" data-search="★【西園寺銀雀 &amp; 金坂那由太】：青春DK、元帥與將軍、搞笑商業BL漫畫展開、歡樂狗血劇情"><summary><span class="badge">★</span><span class="names">西園寺銀雀 &amp; 金坂那由太</span><span class="tags"><span class="chip">青春DK</span><span class="chip">元帥與將軍</span><span class="chip">搞笑商業BL漫畫展開</span><span class="chip">歡樂狗血劇情</span></span></summary><div class="indented"><p><mark class="hl-teal_background"><a href="https://www.notion.so/3cba4d02e2e880a9af46d4af63573b83" rel="noopener" target="_blank">詳細設定請點我！</a></mark></p><figure class="pic"><a href="images/img46.webp" rel="noopener" target="_blank"><img alt="繪師：好會畫畫的板" loading="lazy" src="images/img46.webp"/></a><figcaption>繪師：好會畫畫的板</figcaption></figure></div></details><div class="minigrid"><div class="card mini" data-search="【山鹿能 &amp; 相生間違】：現代、師生、互為創傷、年齡差、愛恨情仇"><span class="pending">尚未整理完畢，敬請期待！</span><span class="names">山鹿能 &amp; 相生間違</span><span class="tags"><span class="chip">現代</span><span class="chip">師生</span><span class="chip">互為創傷</span><span class="chip">年齡差</span><span class="chip">愛恨情仇</span></span></div><div class="card mini" data-search="【今蒔佟星 &amp; 天座織河】：現代、警察與殺手、勢不兩立、沒有相愛只有相殺的仇敵關係"><span class="pending">尚未整理完畢，敬請期待！</span><span class="names">今蒔佟星 &amp; 天座織河</span><span class="tags"><span class="chip">現代</span><span class="chip">警察與殺手</span><span class="chip">勢不兩立</span><span class="chip">沒有相愛只有相殺的仇敵關係</span></span></div><div class="card mini" data-search="【伊芳仁童音 &amp; 雨宮琥珀川】：現代、正宮與小三、積極拯救的騎士、不認為自己需拯救的公主"><span class="pending">尚未整理完畢，敬請期待！</span><span class="names">伊芳仁童音 &amp; 雨宮琥珀川</span><span class="tags"><span class="chip">現代</span><span class="chip">正宮與小三</span><span class="chip">積極拯救的騎士</span><span class="chip">不認為自己需拯救的公主</span></span></div><div class="card mini" data-search="【百鬼陰羅 &amp; 琉璃堂金江】：現代、包養關係、年上女年下男、炮友轉正、R18"><span class="pending">尚未整理完畢，敬請期待！</span><span class="names">百鬼陰羅 &amp; 琉璃堂金江</span><span class="tags"><span class="chip">現代</span><span class="chip">包養關係</span><span class="chip">年上女年下男</span><span class="chip">炮友轉正</span><span class="chip">R18</span></span></div><div class="card mini" data-search="【古輝貫 &amp; 神在宗】：現代、雙教師、竹馬、大貓大狗"><span class="pending">尚未整理完畢，敬請期待！</span><span class="names">古輝貫 &amp; 神在宗</span><span class="tags"><span class="chip">現代</span><span class="chip">雙教師</span><span class="chip">竹馬</span><span class="chip">大貓大狗</span></span></div><div class="card mini" data-search="【角本監芥 &amp; 朝倉靄】：現代、上班族、災難性的交流方式、搞笑向"><span class="pending">尚未整理完畢，敬請期待！</span><span class="names">角本監芥 &amp; 朝倉靄</span><span class="tags"><span class="chip">現代</span><span class="chip">上班族</span><span class="chip">災難性的交流方式</span><span class="chip">搞笑向</span></span></div><div class="card mini" data-search="【千羽堂太陽 &amp; 千羽堂映真 &amp; 千羽堂尋】：現代、雙胞胎與其遺產"><span class="pending">尚未整理完畢，敬請期待！</span><span class="names">千羽堂太陽 &amp; 千羽堂映真 &amp; 千羽堂尋</span><span class="tags"><span class="chip">現代</span><span class="chip">雙胞胎與其遺產</span></span></div><div class="card mini" data-search="【守矢曉 &amp; 神宮幽】：現代、警察前後輩、溫暖治癒系、日本刀"><span class="pending">尚未整理完畢，敬請期待！</span><span class="names">守矢曉 &amp; 神宮幽</span><span class="tags"><span class="chip">現代</span><span class="chip">警察前後輩</span><span class="chip">溫暖治癒系</span><span class="chip">日本刀</span></span></div><div class="card mini" data-search="【伊東扇形 &amp; 綾小路祐彌】：現代、關係破裂竹馬、性格反轉"><span class="pending">尚未整理完畢，敬請期待！</span><span class="names">伊東扇形 &amp; 綾小路祐彌</span><span class="tags"><span class="chip">現代</span><span class="chip">關係破裂竹馬</span><span class="chip">性格反轉</span></span></div><div class="card mini" data-search="【九筒未明也 &amp; 九條輝夜】：現代、星星與夜空、純愛與救贖"><span class="pending">尚未整理完畢，敬請期待！</span><span class="names">九筒未明也 &amp; 九條輝夜</span><span class="tags"><span class="chip">現代</span><span class="chip">星星與夜空</span><span class="chip">純愛與救贖</span></span></div><div class="card mini" data-search="【程千景 &amp; 小森米芙】：未來、仿生人與警部、成熟關係、大男小女"><span class="pending">尚未整理完畢，敬請期待！</span><span class="names">程千景 &amp; 小森米芙</span><span class="tags"><span class="chip">未來</span><span class="chip">仿生人與警部</span><span class="chip">成熟關係</span><span class="chip">大男小女</span></span></div><div class="card mini" data-search="【紫藤三弦 &amp; 唐楓五十鈴】：現代、互為粉絲、演員與作家"><span class="pending">尚未整理完畢，敬請期待！</span><span class="names">紫藤三弦 &amp; 唐楓五十鈴</span><span class="tags"><span class="chip">現代</span><span class="chip">互為粉絲</span><span class="chip">演員與作家</span></span></div><div class="card mini" data-search="【寒河江涼子 &amp; 筒香藍乃介】：現代、翻譯與編輯、研究所同學"><span class="pending">尚未整理完畢，敬請期待！</span><span class="names">寒河江涼子 &amp; 筒香藍乃介</span><span class="tags"><span class="chip">現代</span><span class="chip">翻譯與編輯</span><span class="chip">研究所同學</span></span></div><div class="card mini" data-search="【八兵衛多多 &amp; 五十嵐】：末世、樂觀雙人組、拯救世界（成功了）"><span class="pending">尚未整理完畢，敬請期待！</span><span class="names">八兵衛多多 &amp; 五十嵐</span><span class="tags"><span class="chip">末世</span><span class="chip">樂觀雙人組</span><span class="chip">拯救世界（成功了）</span></span></div><div class="card mini" data-search="【村瀨心寧 &amp; 新井發】：現代、警察前後輩、橫跨地球之你追我跑、大小姐與打工人"><span class="pending">尚未整理完畢，敬請期待！</span><span class="names">村瀨心寧 &amp; 新井發</span><span class="tags"><span class="chip">現代</span><span class="chip">警察前後輩</span><span class="chip">橫跨地球之你追我跑</span><span class="chip">大小姐與打工人</span></span></div><div class="card mini" data-search="【淺貝發 &amp; 花弛懧】：現代、報社前後輩、七年承諾"><span class="pending">尚未整理完畢，敬請期待！</span><span class="names">淺貝發 &amp; 花弛懧</span><span class="tags"><span class="chip">現代</span><span class="chip">報社前後輩</span><span class="chip">七年承諾</span></span></div></div><details class="card" data-search="【薄芒下 &amp; 狹霧深冬】：現代、警察前後輩、秋季與冬季"><summary><span class="names">薄芒下 &amp; 狹霧深冬</span><span class="tags"><span class="chip">現代</span><span class="chip">警察前後輩</span><span class="chip">秋季與冬季</span></span></summary><div class="indented"><figure class="pic"><a href="images/img20.webp" rel="noopener" target="_blank"><img alt="繪師： 甲貝安素" loading="lazy" src="images/img20.webp"/></a><figcaption>繪師： 甲貝安素</figcaption></figure></div></details><div class="minigrid"><div class="card mini" data-search="【西城二八 &amp; 楡原一六】：大正、競爭關係、竹馬摯友、偵探與助手"><span class="pending">尚未整理完畢，敬請期待！</span><span class="names">西城二八 &amp; 楡原一六</span><span class="tags"><span class="chip">大正</span><span class="chip">競爭關係</span><span class="chip">竹馬摯友</span><span class="chip">偵探與助手</span></span></div><div class="card mini" data-search="【丸子聖代 &amp; 水無月瀧】：現代、小男孩、竹馬、歡喜冤家"><span class="pending">尚未整理完畢，敬請期待！</span><span class="names">丸子聖代 &amp; 水無月瀧</span><span class="tags"><span class="chip">現代</span><span class="chip">小男孩</span><span class="chip">竹馬</span><span class="chip">歡喜冤家</span></span></div><div class="card mini" data-search="【野火國一 &amp; 遲暮】：現代、竹馬、警察與偵探、輕飄飄"><span class="pending">尚未整理完畢，敬請期待！</span><span class="names">野火國一 &amp; 遲暮</span><span class="tags"><span class="chip">現代</span><span class="chip">竹馬</span><span class="chip">警察與偵探</span><span class="chip">輕飄飄</span></span></div><div class="card mini" data-search="【楓染川帷流 &amp; 楓染川暁烏】：結界師與仿生人、共用雙眼、文學與浪漫"><span class="pending">尚未整理完畢，敬請期待！</span><span class="names">楓染川帷流 &amp; 楓染川暁烏</span><span class="tags"><span class="chip">結界師與仿生人</span><span class="chip">共用雙眼</span><span class="chip">文學與浪漫</span></span></div></div></div></details><details class="group"><summary>歐美角色</summary><div class="indented"><details class="card star" data-search="★【布爾文 ＆ 茉莉】：1920美國、青梅竹馬、姊弟感純愛、上流社會"><summary><span class="badge">★</span><span class="names">布爾文 ＆ 茉莉</span><span class="tags"><span class="chip">1920美國</span><span class="chip">青梅竹馬</span><span class="chip">姊弟感純愛</span><span class="chip">上流社會</span></span></summary><div class="indented"><p><mark class="hl-teal_background"><a href="https://www.notion.so/2ef2a257de82809996d3d4ab6ca5cdad" rel="noopener" target="_blank">詳細設定請點我！</a></mark></p><figure class="pic"><a href="images/img21.webp" rel="noopener" target="_blank"><img alt="繪師：ㄊㄎ，謝謝蝦蝦委託！" loading="lazy" src="images/img21.webp"/></a><figcaption>繪師：ㄊㄎ，謝謝蝦蝦委託！</figcaption></figure></div></details><details class="card star" data-search="★【納努克 ＆ 費南雪】：現代英國、一見鍾情、反差男與釣系男"><summary><span class="badge">★</span><span class="names">納努克 ＆ 費南雪</span><span class="tags"><span class="chip">現代英國</span><span class="chip">一見鍾情</span><span class="chip">反差男與釣系男</span></span></summary><div class="indented"><p><mark class="hl-teal_background"><a href="https://www.notion.so/3732a257de82809da734da0532dfa79e" rel="noopener" target="_blank">詳細設定請點我！</a></mark></p><aside class="callout c-default" id="38fa4d02-e2e8-80e8-8918-da8d76a07037"><div><p>飄雪天空下的冬青木，在乍暖還寒的時節迎來春天。</p></div></aside></div></details><div class="minigrid"><div class="card star mini" data-search="★【扎爾米格 ＆ 錫爾維斯特】：1976美國、基督教牧師與黑手黨幹部、性格反差、超長名字"><span class="pending">尚未整理完畢，敬請期待！</span><span class="badge">★</span><span class="names">扎爾米格 ＆ 錫爾維斯特</span><span class="tags"><span class="chip">1976美國</span><span class="chip">基督教牧師與黑手黨幹部</span><span class="chip">性格反差</span><span class="chip">超長名字</span></span></div></div><details class="card star" data-search="★【安岱爾 &amp; 艾歐爾納】：現代愛爾蘭、店長與常客、雙向救贖、鋼鐵直男和超級深櫃、年齡差"><summary><span class="badge">★</span><span class="names">安岱爾 &amp; 艾歐爾納</span><span class="tags"><span class="chip">現代愛爾蘭</span><span class="chip">店長與常客</span><span class="chip">雙向救贖</span><span class="chip">鋼鐵直男和超級深櫃</span><span class="chip">年齡差</span></span></summary><div class="indented"><p><mark class="hl-teal_background"><a href="https://www.notion.so/38ba4d02e2e88035ba79e3d68991cf7c" rel="noopener" target="_blank">詳細設定請點我！</a></mark></p><aside class="callout c-default" id="38fa4d02-e2e8-80b2-87f5-eae88a75b1d9"><div><p>懷著心結與傷痕的咖啡廳店長與常客。</p><p>於霧霾重重的愛爾蘭最終遇見彼此，成一束相互指明方向的光。</p></div></aside></div></details><div class="minigrid"><div class="card star mini" data-search="★【卡爾 &amp; 柯諾爾】：近現代美國、偽骨科、拼圖、海濱小鎮、失而復得"><span class="pending">尚未整理完畢，敬請期待！</span><span class="badge">★</span><span class="names">卡爾 &amp; 柯諾爾</span><span class="tags"><span class="chip">近現代美國</span><span class="chip">偽骨科</span><span class="chip">拼圖</span><span class="chip">海濱小鎮</span><span class="chip">失而復得</span></span></div><div class="card mini" data-search="【薩藤 ＆ 狄俄涅】：1920美國、雇傭兵與小少爺、雙死亡、星環與衛星"><span class="pending">尚未整理完畢，敬請期待！</span><span class="names">薩藤 ＆ 狄俄涅</span><span class="tags"><span class="chip">1920美國</span><span class="chip">雇傭兵與小少爺</span><span class="chip">雙死亡</span><span class="chip">星環與衛星</span></span></div><div class="card mini" data-search="【朝 ＆ 暮 ＆ 間】：近現代美國、三兄弟、尋親之旅"><span class="pending">尚未整理完畢，敬請期待！</span><span class="names">朝 ＆ 暮 ＆ 間</span><span class="tags"><span class="chip">近現代美國</span><span class="chip">三兄弟</span><span class="chip">尋親之旅</span></span></div><div class="card mini" data-search="【沙弗萊 &amp; 赫莉厄斯】：北歐、軍師成男與重武器蘿莉、政治世家"><span class="pending">尚未整理完畢，敬請期待！</span><span class="names">沙弗萊 &amp; 赫莉厄斯</span><span class="tags"><span class="chip">北歐</span><span class="chip">軍師成男與重武器蘿莉</span><span class="chip">政治世家</span></span></div></div></div></details><hr id="313a4d02-e2e8-801f-87c7-ed9013225580"/></section><section class="world" data-fx="glitch"><h2 class="world-title" id="w-glitch"><mark class="hl-default_background"><strong>✦ </strong></mark><mark class="hl-yellow_background"><strong>Glitch 微波</strong></mark></h2><details class="lore"><summary>『熙熙攘攘的城市中，難免有幾個較為特別的……？』<mark class="hl-gray">（詳細可展開）</mark></summary><div class="indented"><aside class="callout c-default" id="39da4d02-e2e8-802e-a011-d5ca1ec13829"><div><p>基本上就是普通的架空現代都市，只不過日常間偶爾會發生一些不平凡的事。在此世界內政局較為動盪、意外也稍微較常發生，而這世界上也存在著「超能力者」。</p><p>是否擁有超能力是天生的，有天賦的人比例大概是1%左右，但不一定每個人都能覺醒。且覺醒的人的能力通常不會太過明顯或實用，因此很多時候自己也不知道自己是能力者。</p><p>真正強大的能力會被政府或相關組織關注並接觸。</p><p>現階段研究相信，能力與個人目標和理想直接相關，這是需要發掘的、因此絕大多數都是有接受義務教育的人能夠覺醒。當有天賦的學生能力與志向發展已有明確目標時便會覺醒。</p><p>目前還沒有畢業出社會後才覺醒的案例。</p></div></aside></div></details><blockquote id="313a4d02-e2e8-80b4-bdf3-eade536b1780"><mark class="hl-yellow">日常．城市．人類為主．超能力</mark></blockquote><div class="minigrid"><div class="card star mini" data-search="★【稜光、卡洛、瑟芙】：摯友三人組、超能力、政府委託小隊、開外掛"><span class="pending">尚未整理完畢，敬請期待！</span><span class="badge">★</span><span class="names">稜光、卡洛、瑟芙</span><span class="tags"><span class="chip">摯友三人組</span><span class="chip">超能力</span><span class="chip">政府委託小隊</span><span class="chip">開外掛</span></span></div></div><details class="card star" data-search="★【令窗、商孜】：天才與秀才、競爭對手、一方假死、重逢、偽先婚後愛"><summary><span class="badge">★</span><span class="names">令窗、商孜</span><span class="tags"><span class="chip">天才與秀才</span><span class="chip">競爭對手</span><span class="chip">一方假死</span><span class="chip">重逢</span><span class="chip">偽先婚後愛</span></span></summary><div class="indented"><p><mark class="hl-yellow_background"><a href="https://www.notion.so/31ca4d02e2e880f6a27ce34fb75e84ec" rel="noopener" target="_blank">詳細設定請點我！</a></mark></p><figure class="pic"><a href="images/img22.webp" rel="noopener" target="_blank"><img alt="繪師：巧克梨" loading="lazy" src="images/img22.webp"/></a><figcaption>繪師：巧克梨</figcaption></figure></div></details><div class="minigrid"><div class="card mini" data-search="【曦芙、呂葡】：超能力、服裝設計科"><span class="pending">尚未整理完畢，敬請期待！</span><span class="names">曦芙、呂葡</span><span class="tags"><span class="chip">超能力</span><span class="chip">服裝設計科</span></span></div><div class="card mini" data-search="【洛宇、卓栩】：大學室友、可愛日常"><span class="pending">尚未整理完畢，敬請期待！</span><span class="names">洛宇、卓栩</span><span class="tags"><span class="chip">大學室友</span><span class="chip">可愛日常</span></span></div></div><hr id="313a4d02-e2e8-80fb-a990-da432ef6e7a4"/></section><section class="world" data-fx="lucid"><h2 class="world-title" id="w-lucid"><mark class="hl-default_background"><strong>✦ </strong></mark><mark class="hl-purple_background"><strong>Lucid Dream 清醒夢</strong></mark></h2><details class="lore"><summary>『墜入夢境窺探命運的孩子們隸屬於此。』<mark class="hl-gray">（詳細可展開）</mark></summary><div class="indented"><p>奇幻宇宙，有魔法存在。但和 Goy 不同，這裡以人類居多，城市與科技也與現代相差無幾。神鬼妖獸靈怪同樣存在，甚至可能出現飛碟與外星人，只是這些都不屬於主流文化，大多數人一輩子也不曾接觸過。</p><p>之所以名為「清醒夢」，是因為這個宇宙裡，人們的每一場夢境都充滿魔力與養分，有些夢甚至能連結到其他宇宙。空間管理局接手管轄時推測，正是這些夢讓其他宇宙的魔力逸散而來，清醒夢才成為充滿特殊生物與魔力的地方。</p><p>這也是一個有著惡魔的世界。這裡的惡魔並非一般意義上的惡魔，而是因為從惡夢中誕生，才被如此稱呼。悲傷的、絕望的、恐怖的、獵奇的，凡是在人們心裡留下漣漪的負面情緒與不幸，都會助長惡魔的誕生與滋長；而人們的夢境千奇百怪，從各種惡夢裡誕生的惡魔也就形形色色。</p><p>惡魔渴望吞噬那些充滿魔力的夢。若吸取了太多人類的不幸，惡魔便會進化，釀成對世界造成傷害的「災」。</p><p>負責處理惡魔的人，向管轄萬物的精靈借來力量討伐惡魔，被稱為「精靈侍衛」。</p></div></details><blockquote id="313a4d02-e2e8-80ce-969c-c0da89c2a869"><mark class="hl-purple">奇幻．魔法．人類居多．神鬼妖獸靈怪．科技似現代．惡魔 vs 精靈侍衛</mark></blockquote><details class="card star" data-search="★【加七、奈塔、狄可】：茶會三人組、類愛麗絲夢遊仙境、特殊能力、童話森林"><summary><span class="badge">★</span><span class="names">加七、奈塔、狄可</span><span class="tags"><span class="chip">茶會三人組</span><span class="chip">類愛麗絲夢遊仙境</span><span class="chip">特殊能力</span><span class="chip">童話森林</span></span></summary><div class="indented"><p><mark class="hl-purple_background"><a href="https://docs.google.com/document/d/15NNJLVP2lW0XjWWJjV3evoYMO8rvesc8VzajwC64bw8/edit?usp=sharing" rel="noopener" target="_blank">詳細設定請點我！</a></mark></p><div class="cols" id="323a4d02-e2e8-8034-9319-f78fdc58ae3f"><div class="col" id="323a4d02-e2e8-8060-8046-ef72c05d6fa6"><figure class="pic"><a href="images/img23.webp" rel="noopener" target="_blank"><img alt="三月兔！繪師：蜜柑" loading="lazy" src="images/img23.webp"/></a><figcaption>三月兔！繪師：蜜柑</figcaption></figure></div><div class="col" id="323a4d02-e2e8-802d-8633-ccb7a8426653"><figure class="pic"><a href="images/img24.webp" rel="noopener" target="_blank"><img alt="柴郡貓！繪師：Yugen" loading="lazy" src="images/img24.webp"/></a><figcaption>柴郡貓！繪師：Yugen</figcaption></figure></div><div class="col" id="323a4d02-e2e8-8001-9dbb-f7a66a178802"><figure class="pic"><a href="images/img25.webp" rel="noopener" target="_blank"><img alt="帽匠！繪師：蔥爆蝦仁" loading="lazy" src="images/img25.webp"/></a><figcaption>帽匠！繪師：蔥爆蝦仁</figcaption></figure></div></div></div></details><details class="sub"><summary>【言外物語】</summary><div class="indented"></div></details><hr id="313a4d02-e2e8-8009-95dd-d992745004bd"/></section><section class="world" data-fx="goy"><h2 class="world-title" id="w-goy"><mark class="hl-default_background"><strong>✦ </strong></mark><mark class="hl-orange_background"><strong>Goy 異邦</strong></mark></h2><details class="lore"><summary>『飲下魔女的藥水，踏上討伐魔王的征途，這裡是無界限的國度。』<mark class="hl-gray">（詳細可展開）</mark></summary><div class="indented"><aside class="callout c-default" id="39fa4d02-e2e8-80d8-aad1-d2955f275599"><div><p>奇幻宇宙。有著非人種族、各種魔法、冒險、職業，簡而言之是RPG遊戲那樣的大陸。因為出現了魔法因此科技開始倒退，大家的生活以及比較依賴傳統貨幣甚至以物易物，學校也會主要教導魔法。</p><p>與 Caelum為雙生宇宙，大概知道彼此的存在，卻有些無法理解彼此的文化。</p></div></aside></div></details><blockquote id="313a4d02-e2e8-8099-90d1-efd5ea725c20"><mark class="hl-orange">異世界．奇幻．魔法．RPG大陸．人神鬼妖獸靈怪皆有．科技程度較低</mark></blockquote><div class="minigrid"><div class="card mini" data-search="【夕斕 &amp; 卡瓦莉爾】：行商日常、魔法師姊姊與小騎士"><span class="pending">尚未整理完畢，敬請期待！</span><span class="names">夕斕 &amp; 卡瓦莉爾</span><span class="tags"><span class="chip">行商日常</span><span class="chip">魔法師姊姊與小騎士</span></span></div><div class="card mini" data-search="【薩奇．N．碧翠爾 &amp; 路易斯．Q．費克】：惡魔天使、救贖向、天堂地獄戰爭"><span class="pending">尚未整理完畢，敬請期待！</span><span class="names">薩奇．N．碧翠爾 &amp; 路易斯．Q．費克</span><span class="tags"><span class="chip">惡魔天使</span><span class="chip">救贖向</span><span class="chip">天堂地獄戰爭</span></span></div><div class="card mini" data-search="【墨璃恩．思慕奇 &amp; 安佐．萊特】：魔法學院、留級同級生、善惡二元象限、失憶、世界毀滅（？）"><span class="pending">尚未整理完畢，敬請期待！</span><span class="names">墨璃恩．思慕奇 &amp; 安佐．萊特</span><span class="tags"><span class="chip">魔法學院</span><span class="chip">留級同級生</span><span class="chip">善惡二元象限</span><span class="chip">失憶</span><span class="chip">世界毀滅（？）</span></span></div></div><hr id="313a4d02-e2e8-8063-81de-e365fe3d19af"/></section><section class="world" data-fx="caelum"><h2 class="world-title" id="w-caelum"><mark class="hl-default_background"><strong>✦ </strong></mark><mark class="hl-blue_background"><strong>Caelum 天空</strong></mark></h2><details class="lore"><summary>『我們平等地被藍色包裹、科技終究始於人性。』</summary><div class="indented"><aside class="callout c-default" id="39fa4d02-e2e8-802f-909d-fb1d6ff22f40"><div><p>是Goy異邦的延伸雙胞胎宇宙。在Caelum這裡、人們沒有因為魔法與非人種族的存在而荒廢科技，反而為了抗衡抵制魔力，加速發展科技。</p><p>漸漸地，人類發明出宇宙飛船和超光速火箭等等，將生存範圍擴張到了星系等級，隱約有超越其餘種族的趨勢，且王權和領主制度再起、各個星球有自己的王。</p><p>大概和Goy知道彼此的存在，卻有些無法理解彼此的文化。</p></div></aside></div></details><blockquote id="313a4d02-e2e8-802e-93cc-cc1ad93561ec"><mark class="hl-blue">星際．科幻．不同星球．發展差距．超現實</mark></blockquote><details class="card star" data-search="★【飛頁楓、等雨計】：Minecraft世界設定、幻術少女與神職巫女、神明信徒、鄰居摯友"><summary><span class="badge">★</span><span class="names">飛頁楓、等雨計</span><span class="tags"><span class="chip">Minecraft世界設定</span><span class="chip">幻術少女與神職巫女</span><span class="chip">神明信徒</span><span class="chip">鄰居摯友</span></span></summary><div class="indented"><p><mark class="hl-blue_background"><a href="https://www.notion.so/358a4d02e2e880208893d5d96880e502" rel="noopener" target="_blank">詳細設定請點我！</a></mark></p><figure class="pic"><a href="images/img26.webp" rel="noopener" target="_blank"><img alt="繪師： 張誠灝" loading="lazy" src="images/img26.webp"/></a><figcaption>繪師： 張誠灝</figcaption></figure></div></details><details class="card star" data-search="★【鶴絲帕、琉瑟法爾】：黑暗魔法少女公司、魔法少女與精靈麻雀、不平等契約、BE"><summary><span class="badge">★</span><span class="names">鶴絲帕、琉瑟法爾</span><span class="tags"><span class="chip">黑暗魔法少女公司</span><span class="chip">魔法少女與精靈麻雀</span><span class="chip">不平等契約</span><span class="chip">BE</span></span></summary><div class="indented"><p><mark class="hl-blue_background"><a href="https://www.notion.so/39ca4d02e2e880958ac5e1c834df7551" rel="noopener" target="_blank">詳細設定請點我！</a></mark></p><figure class="pic"><a href="images/img27.webp" rel="noopener" target="_blank"><img alt="繪師：貓魚" loading="lazy" src="images/img27.webp"/></a><figcaption>繪師：貓魚</figcaption></figure></div></details><hr id="313a4d02-e2e8-80e7-bd08-c59a92892a27"/></section><section class="world" data-fx="chaos"><h2 class="world-title" id="w-chaos"><mark class="hl-default_background"><strong>✦ </strong></mark><mark class="hl-red_background"><strong>Chaos 錯序</strong></mark></h2><details class="lore"><summary>『叼著吐司上學路上，被外星人綁架也是有可能的吧。』</summary><div class="indented"></div></details><blockquote id="313a4d02-e2e8-80a3-8aa6-e4d74333fbdc"><mark class="hl-red">日常．奇幻．人類為主．Beta版本地球．意外頻繁</mark></blockquote><hr id="39fa4d02-e2e8-8084-95aa-c36c409d84ce"/></section><section class="world" data-fx="myth"><h2 class="world-title" id="w-myth"><mark class="hl-default_background"><strong>✦ </strong></mark><mark class="hl-pink_background"><strong>Myth 神話</strong></mark></h2><details class="lore"><summary>『萬物皆有神明守護。』</summary><div class="indented"><p>宇宙間一直以來都有個非人類的奇幻族群，從上古時期便一直存在著。他們掌控這世界的秩序，大至星球運行、小至路邊的野花野草何時結果，每件事物都有自己的掌控者。</p><p>這些掌控者我們稱之為<strong>「神話」</strong>。沒有了神話們，人類世界將會失去平衡。</p><p>而這個族群的去留也與人類息息相關——若是哪一天，神話所管轄的東西不再被人類所用、所重視，祂們便會消失。</p></div></details><blockquote id="313a4d02-e2e8-8002-9824-f833a4bae12a"><mark class="hl-pink">日常．城市．神話．魔法．人類為主．我的個人夢向世界觀</mark></blockquote><details class="card star" data-search="★【黎羨、瑞寶】：夢向、離線小恐龍與彩虹獨角獸、純愛童話"><summary><span class="badge">★</span><span class="names">黎羨、瑞寶</span><span class="tags"><span class="chip">夢向</span><span class="chip">離線小恐龍與彩虹獨角獸</span><span class="chip">純愛童話</span></span></summary><div class="indented"><p><mark class="hl-pink_background">詳細設定請點我！</mark></p><figure class="pic"><a href="images/img28.webp" rel="noopener" target="_blank"><img alt="繪師：@qizhen99" loading="lazy" src="images/img28.webp"/></a><figcaption>繪師：@qizhen99</figcaption></figure></div></details><hr id="313a4d02-e2e8-80a1-b8c3-e0f3162898f2"/></section><section class="world" data-fx="lirzen"><h2 class="world-title" id="w-lirzen"><mark class="hl-default_background"><strong>✦ </strong></mark><mark class="hl-brown_background"><strong>Lirzen 黎爾岑</strong></mark></h2><details class="lore"><summary>『這裡是被時間遺忘的星球。』</summary><div class="indented"></div></details><blockquote id="313a4d02-e2e8-809f-be80-cd393bcbe9c8"><mark class="hl-brown">末世．荒土．已毀滅？</mark></blockquote><div class="minigrid"><div class="card mini" data-search="【沉九恙、花滿庭】：人偶師與人偶、顛沛流離、分隔兩地"><span class="pending">尚未整理完畢，敬請期待！</span><span class="names">沉九恙、花滿庭</span><span class="tags"><span class="chip">人偶師與人偶</span><span class="chip">顛沛流離</span><span class="chip">分隔兩地</span></span></div></div><hr id="313a4d02-e2e8-8049-9369-f66ca36105e2"/></section><section class="world" data-fx="valyrian"><h2 class="world-title" id="w-valyrian"><mark class="hl-default_background"><strong>✦ </strong></mark><mark class="hl-gray_background"><strong>Valyrian 瓦雷利亞</strong></mark></h2><details class="lore"><summary>『一切皆有可能發生。』</summary><div class="indented"></div></details><blockquote id="313a4d02-e2e8-80a4-a299-c95f5bfdb1e1"><mark class="hl-gray">日常．城市．概率反轉．認知異常．人類為主</mark></blockquote><details class="card star" data-search="★【楓葉】：（單人人設！）多PARO與分靈體"><summary><span class="badge">★</span><span class="names">楓葉</span><span class="tags"><span class="chip">（單人人設！）多PARO與分靈體</span></span></summary><div class="indented"><p><a href="https://www.plurk.com/p/3iowqckw05" rel="noopener" target="_blank">詳細設定請點我！</a>（人設在第一則留言，其餘是分靈）</p><figure class="pic"><a href="images/img29.webp" rel="noopener" target="_blank"><img alt="繪：房子" loading="lazy" src="images/img29.webp"/></a><figcaption> 繪：房子</figcaption></figure></div></details><details class="card" data-search="【MAPLE &amp; REBECO】：音樂劇演員、翻唱歌手"><summary><span class="names">MAPLE &amp; REBECO</span><span class="tags"><span class="chip">音樂劇演員</span><span class="chip">翻唱歌手</span></span></summary><div class="indented"><p><em><a href="https://www.youtube.com/watch?v=ulsLI029rH0" rel="noopener" target="_blank">『Life doesn't discriminate between the sinners and the saints.』</a></em></p><p>Maple和Rebeco首次同框！</p><figure class="pic"><a href="images/img30.webp" rel="noopener" target="_blank"><img alt="繪師：阿欠" loading="lazy" src="images/img30.webp"/></a><figcaption>繪師：阿欠</figcaption></figure><p>𝟤𝟢𝟤𝟧/𝟣𝟢/𝟣𝟢 Maple生日賀圖！</p><p>『希望今日奏響的歌聲可以實現所有人的願望！』</p><figure class="pic"><a href="images/img31.webp" rel="noopener" target="_blank"><img alt="繪師：終淚" loading="lazy" src="images/img31.webp"/></a><figcaption>繪師：終淚</figcaption></figure><p>MAPLE的服裝設計部分：</p><figure class="pic"><a href="images/img32.webp" rel="noopener" target="_blank"><img alt="" loading="lazy" src="images/img32.webp"/></a></figure></div></details><hr id="313a4d02-e2e8-80fd-87df-d42e15a0859a"/></section><section class="world" data-fx="other"><h2 class="world-title" id="w-other"><mark class="hl-default_background"><strong>✦ 其他共構集合</strong></mark></h2><details class="card star" data-search="★【LG國家實驗室】：核爆末日、秘密實驗中心、非正常價值觀、八人群像日常"><summary><span class="badge">★</span><span class="names">LG國家實驗室</span><span class="tags"><span class="chip">核爆末日</span><span class="chip">秘密實驗中心</span><span class="chip">非正常價值觀</span><span class="chip">八人群像日常</span></span></summary><div class="indented"><p><mark class="hl-yellow"><strong>「他們奉行以科學開闢新世界的道路，在世代的前端進行研究的使命。」</strong></mark></p><p><a href="https://www.notion.so/13336d7adb14800ab5aad9eff9871d5d" rel="noopener" target="_blank">詳細設定請點我（此為LG總介紹設定集）！</a></p><details class="sub"><summary>成員名單：臺灣分部（雙人設定集在內）</summary><div class="indented"><details class="card star" data-search="★【溫絮里、崔顯】：醫生與實驗體、非正常價值觀、貓貓狗狗"><summary><span class="badge">★</span><span class="names">溫絮里、崔顯</span><span class="tags"><span class="chip">醫生與實驗體</span><span class="chip">非正常價值觀</span><span class="chip">貓貓狗狗</span></span></summary><div class="indented"><p>詳細設定請點我！</p><figure class="pic"><a href="images/img33.webp" rel="noopener" target="_blank"><img alt="繪師：安堤" loading="lazy" src="images/img33.webp"/></a><figcaption>繪師：安堤</figcaption></figure></div></details><details class="card star" data-search="★【邦離、溫旭景】：雙天才但有無法逾越的差距、月亮與太陽、一方死亡（且毀滅世界）"><summary><span class="badge">★</span><span class="names">邦離、溫旭景</span><span class="tags"><span class="chip">雙天才但有無法逾越的差距</span><span class="chip">月亮與太陽</span><span class="chip">一方死亡（且毀滅世界）</span></span></summary><div class="indented"><p>詳細設定請點我！</p><figure class="pic"><a href="images/img34.webp" rel="noopener" target="_blank"><img alt="繪師：噗浪@p4p44p" loading="lazy" src="images/img34.webp"/></a><figcaption>繪師：噗浪@p4p44p</figcaption></figure></div></details><div class="minigrid"><div class="card mini" data-search="【莫鯨、寒鳴】：前任關係"><span class="pending">尚未整理完畢，敬請期待！</span><span class="names">莫鯨、寒鳴</span><span class="tags"><span class="chip">前任關係</span></span></div><div class="card mini" data-search="【磁、曹錦】：CB向"><span class="pending">尚未整理完畢，敬請期待！</span><span class="names">磁、曹錦</span><span class="tags"><span class="chip">CB向</span></span></div></div></div></details><figure class="pic"><a href="images/img35.webp" rel="noopener" target="_blank"><img alt="繪師：噗浪@p4p44p" loading="lazy" src="images/img35.webp"/></a><figcaption>繪師：噗浪@p4p44p</figcaption></figure></div></details><div class="minigrid"><div class="card star mini" data-search="★【這個女僕很可愛卻過分單純】：歡樂城市群像、案件偵辦、秘密特務、青春治癒成長系"><span class="pending">尚未整理完畢，敬請期待！</span><span class="badge">★</span><span class="names">這個女僕很可愛卻過分單純</span><span class="tags"><span class="chip">歡樂城市群像</span><span class="chip">案件偵辦</span><span class="chip">秘密特務</span><span class="chip">青春治癒成長系</span></span></div></div><details class="card star" data-search="★【大小姐與大少爺的反派生涯】：近現代、黑手黨派系爭鬥、群像日常、愛恨情仇、戰鬥"><summary><span class="badge">★</span><span class="names">大小姐與大少爺的反派生涯</span><span class="tags"><span class="chip">近現代</span><span class="chip">黑手黨派系爭鬥</span><span class="chip">群像日常</span><span class="chip">愛恨情仇</span><span class="chip">戰鬥</span></span></summary><div class="indented"><p>詳細設定請點我！</p><figure class="pic"><a href="images/img36.webp" rel="noopener" target="_blank"><img alt="繪師：白面包" loading="lazy" src="images/img36.webp"/></a><figcaption>繪師：白面包</figcaption></figure></div></details><details class="card star" data-search="★【去買鳳梨酥】：HPMA遊戲、室友三人組、偽修羅場、歡樂霍格華茲日常"><summary><span class="badge">★</span><span class="names">去買鳳梨酥</span><span class="tags"><span class="chip">HPMA遊戲</span><span class="chip">室友三人組</span><span class="chip">偽修羅場</span><span class="chip">歡樂霍格華茲日常</span></span></summary><div class="indented"><p><a href="https://www.notion.so/37ba4d02e2e8800abfd3fe376e8bdc75" rel="noopener" target="_blank">詳細設定請點我！</a></p><figure class="pic"><a href="images/img37.webp" rel="noopener" target="_blank"><img alt="" loading="lazy" src="images/img37.webp"/></a></figure></div></details><details class="card star" data-search="★【西洋芹 &amp; 賀喜楽】：日輪舎妖靈偶像、雙人組合、小樹與小鳥、非正常價值觀、BE"><summary><span class="badge">★</span><span class="names">西洋芹 &amp; 賀喜楽</span><span class="tags"><span class="chip">日輪舎妖靈偶像</span><span class="chip">雙人組合</span><span class="chip">小樹與小鳥</span><span class="chip">非正常價值觀</span><span class="chip">BE</span></span></summary><div class="indented"><p><a href="https://www.notion.so/368a4d02e2e88032a361e0b1c70de002" rel="noopener" target="_blank">詳細設定請點我！</a></p><figure class="pic"><a href="images/img38.webp" rel="noopener" target="_blank"><img alt="繪師：楽中" loading="lazy" src="images/img38.webp"/></a><figcaption>繪師：楽中</figcaption></figure></div></details><details class="card star" data-search="★【斐洛蘭．西風 &amp; 維儂．莫雷利】：R18注意、一夜情轉固定炮友、共犯、單方依存關係"><summary><span class="badge">★</span><span class="names">斐洛蘭．西風 &amp; 維儂．莫雷利</span><span class="tags"><span class="chip">R18注意</span><span class="chip">一夜情轉固定炮友</span><span class="chip">共犯</span><span class="chip">單方依存關係</span></span></summary><div class="indented"><p><a href="https://www.notion.so/382a4d02e2e880749e70fb5fc650ded7" rel="noopener" target="_blank">詳細設定請點我！</a></p></div></details><details class="card star" data-search="★【Sunny Egg &amp; Pan Nic Cake】：哈利波特OC、赫夫帕夫與史萊哲林"><summary><span class="badge">★</span><span class="names">Sunny Egg &amp; Pan Nic Cake</span><span class="tags"><span class="chip">哈利波特OC</span><span class="chip">赫夫帕夫與史萊哲林</span></span></summary><div class="indented"><p><a href="https://www.notion.so/33fa4d02e2e880a6899bcb35f02dbed5" rel="noopener" target="_blank">詳細設定請點我！</a></p><figure class="pic"><a href="images/img39.webp" rel="noopener" target="_blank"><img alt="繪師：菠蘿" loading="lazy" src="images/img39.webp"/></a><figcaption>繪師：菠蘿</figcaption></figure></div></details><details class="card star" data-search="★【晝鴉 &amp; 冷杉】：烏鴉與食夢貘、斜槓打工人、雙智商封頂、天空浪漫"><summary><span class="badge">★</span><span class="names">晝鴉 &amp; 冷杉</span><span class="tags"><span class="chip">烏鴉與食夢貘</span><span class="chip">斜槓打工人</span><span class="chip">雙智商封頂</span><span class="chip">天空浪漫</span></span></summary><div class="indented"><p><a href="https://www.notion.so/2ef2a257de82807d9a5fe7bf29b026c3" rel="noopener" target="_blank">詳細設定請點我！</a></p><figure class="pic"><a href="images/img40.webp" rel="noopener" target="_blank"><img alt="繪師：秋泠" loading="lazy" src="images/img40.webp"/></a><figcaption>繪師：秋泠</figcaption></figure></div></details><details class="card star" data-search="★【剎君 &amp; 無名】：青梅竹馬、實驗體們、白髮少年少女、純愛"><summary><span class="badge">★</span><span class="names">剎君 &amp; 無名</span><span class="tags"><span class="chip">青梅竹馬</span><span class="chip">實驗體們</span><span class="chip">白髮少年少女</span><span class="chip">純愛</span></span></summary><div class="indented"><p><a href="https://www.notion.so/3732a257de82802390d7c2528f027fe3" rel="noopener" target="_blank">詳細設定請點我！</a></p><figure class="pic"><a href="images/img41.webp" rel="noopener" target="_blank"><img alt="繪師：小林木子安" loading="lazy" src="images/img41.webp"/></a><figcaption>繪師：小林木子安</figcaption></figure></div></details><details class="card star" data-search="★【焦煬 &amp; 磊理】：1900架空歐洲、雙廚師、競爭關係、亦敵亦友、治安不佳城區"><summary><span class="badge">★</span><span class="names">焦煬 &amp; 磊理</span><span class="tags"><span class="chip">1900架空歐洲</span><span class="chip">雙廚師</span><span class="chip">競爭關係</span><span class="chip">亦敵亦友</span><span class="chip">治安不佳城區</span></span></summary><div class="indented"><p><a href="https://docs.google.com/document/d/1LzJ4LXL3QJ0GVnAWARpFMyWUj2JfBeQjw3Tyz1vSF64/edit?usp=drivesdk" rel="noopener" target="_blank">詳細設定請點我！</a></p><figure class="pic"><a href="images/img42.webp" rel="noopener" target="_blank"><img alt="繪師：玄序" loading="lazy" src="images/img42.webp"/></a><figcaption>繪師：玄序</figcaption></figure></div></details><details class="card star" data-search="★【花見泉 &amp; 巽朔月】：醫院情緣、銷售員與退治人、特殊興趣與特殊職業、女裝男、陰陽眼、驅鬼"><summary><span class="badge">★</span><span class="names">花見泉 &amp; 巽朔月</span><span class="tags"><span class="chip">醫院情緣</span><span class="chip">銷售員與退治人</span><span class="chip">特殊興趣與特殊職業</span><span class="chip">女裝男</span><span class="chip">陰陽眼</span><span class="chip">驅鬼</span></span></summary><div class="indented"><p><a href="https://www.notion.so/315a4d02e2e880cebe86f60cbbbafb1e" rel="noopener" target="_blank">詳細設定請看我！</a></p><figure class="pic"><a href="images/img43.webp" rel="noopener" target="_blank"><img alt="繪師：SakuRei，二重身的情況！" loading="lazy" src="images/img43.webp"/></a><figcaption>繪師：SakuRei，二重身的情況！</figcaption></figure></div></details><details class="card star" data-search="★【黎知予 &amp; 黎知君】：主人與仿生機器人、近現代未來臺灣、戀人家人朋友同事傭人及寵物"><summary><span class="badge">★</span><span class="names">黎知予 &amp; 黎知君</span><span class="tags"><span class="chip">主人與仿生機器人</span><span class="chip">近現代未來臺灣</span><span class="chip">戀人家人朋友同事傭人及寵物</span></span></summary><div class="indented"><p><a href="https://www.notion.so/373a4d02e2e88012b856dd48e71582bd" rel="noopener" target="_blank">詳細設定請看我！</a></p><figure class="pic"><a href="images/img44.webp" rel="noopener" target="_blank"><img alt="繪師：樂夜烈" loading="lazy" src="images/img44.webp"/></a><figcaption>繪師：樂夜烈</figcaption></figure></div></details><details class="card star" data-search="★【白川南 &amp; 席子年】：強強、偽禁忌關係、日本武士和中國錦衣衛、電波木頭與釣系男、私奔逃亡"><summary><span class="badge">★</span><span class="names">白川南 &amp; 席子年</span><span class="tags"><span class="chip">強強</span><span class="chip">偽禁忌關係</span><span class="chip">日本武士和中國錦衣衛</span><span class="chip">電波木頭與釣系男</span><span class="chip">私奔逃亡</span></span></summary><div class="indented"><p>詳細設定請看我！</p><figure class="pic"><a href="images/img45.webp" rel="noopener" target="_blank"><img alt="繪師：福拉飛飛" loading="lazy" src="images/img45.webp"/></a><figcaption>繪師：福拉飛飛</figcaption></figure></div></details><div class="minigrid"><div class="card mini" data-search="【江均 &amp; 牧時少 &amp; 慕空】：將軍與戰俘與孌童、愛而不得而代餐、兩國戰爭背景、BE"><span class="pending">尚未整理完畢，敬請期待！</span><span class="names">江均 &amp; 牧時少 &amp; 慕空</span><span class="tags"><span class="chip">將軍與戰俘與孌童</span><span class="chip">愛而不得而代餐</span><span class="chip">兩國戰爭背景</span><span class="chip">BE</span></span></div><div class="card mini" data-search="【小巴 &amp; 勿念】：奴隸與神子、私奔逃亡"><span class="pending">尚未整理完畢，敬請期待！</span><span class="names">小巴 &amp; 勿念</span><span class="tags"><span class="chip">奴隸與神子</span><span class="chip">私奔逃亡</span></span></div><div class="card mini" data-search="【麪茶 &amp; 茂軍】：SCP、設計師與模特"><span class="pending">尚未整理完畢，敬請期待！</span><span class="names">麪茶 &amp; 茂軍</span><span class="tags"><span class="chip">SCP</span><span class="chip">設計師與模特</span></span></div><div class="card mini" data-search="【羅亞斯 &amp; 奧璉】：骨科、妹控與兄控、強強、反社會人格、監禁、BE"><span class="pending">尚未整理完畢，敬請期待！</span><span class="names">羅亞斯 &amp; 奧璉</span><span class="tags"><span class="chip">骨科</span><span class="chip">妹控與兄控</span><span class="chip">強強</span><span class="chip">反社會人格</span><span class="chip">監禁</span><span class="chip">BE</span></span></div><div class="card mini" data-search="【余上弦 &amp; 寧亭遠】：ABO、聯姻、家道中落、A裝O"><span class="pending">尚未整理完畢，敬請期待！</span><span class="names">余上弦 &amp; 寧亭遠</span><span class="tags"><span class="chip">ABO</span><span class="chip">聯姻</span><span class="chip">家道中落</span><span class="chip">A裝O</span></span></div><div class="card mini" data-search="【楚違 &amp; 游泫】：魔術師與外送員、單向救贖"><span class="pending">尚未整理完畢，敬請期待！</span><span class="names">楚違 &amp; 游泫</span><span class="tags"><span class="chip">魔術師與外送員</span><span class="chip">單向救贖</span></span></div><div class="card mini" data-search="【路梭 &amp; 簡夏】：家暴"><span class="pending">尚未整理完畢，敬請期待！</span><span class="names">路梭 &amp; 簡夏</span><span class="tags"><span class="chip">家暴</span></span></div><div class="card mini" data-search="【緹阿默 &amp; 葛雷世】：訓練師與海豚、特殊種族、特殊能力、靈魂共鳴、前世今生"><span class="pending">尚未整理完畢，敬請期待！</span><span class="names">緹阿默 &amp; 葛雷世</span><span class="tags"><span class="chip">訓練師與海豚</span><span class="chip">特殊種族</span><span class="chip">特殊能力</span><span class="chip">靈魂共鳴</span><span class="chip">前世今生</span></span></div><div class="card mini" data-search="【糖兔綴 &amp; 本天沼安瓷】：R18G向、食人、詛咒、陰陽眼、認知偏差"><span class="pending">尚未整理完畢，敬請期待！</span><span class="names">糖兔綴 &amp; 本天沼安瓷</span><span class="tags"><span class="chip">R18G向</span><span class="chip">食人</span><span class="chip">詛咒</span><span class="chip">陰陽眼</span><span class="chip">認知偏差</span></span></div><div class="card mini" data-search="【朔安 &amp; 拿鐵】：公關群企劃、末日庇護所、博士與機器人、失憶症、重逢"><span class="pending">尚未整理完畢，敬請期待！</span><span class="names">朔安 &amp; 拿鐵</span><span class="tags"><span class="chip">公關群企劃</span><span class="chip">末日庇護所</span><span class="chip">博士與機器人</span><span class="chip">失憶症</span><span class="chip">重逢</span></span></div><div class="card mini" data-search="【白遙霜 &amp; 白若莞】：古風修仙、師兄師姐、日常、BE"><span class="pending">尚未整理完畢，敬請期待！</span><span class="names">白遙霜 &amp; 白若莞</span><span class="tags"><span class="chip">古風修仙</span><span class="chip">師兄師姐</span><span class="chip">日常</span><span class="chip">BE</span></span></div><div class="card mini" data-search="【元緣 &amp; 喬唯】：學姊學妹、合租室友"><span class="pending">尚未整理完畢，敬請期待！</span><span class="names">元緣 &amp; 喬唯</span><span class="tags"><span class="chip">學姊學妹</span><span class="chip">合租室友</span></span></div><div class="card mini" data-search="【海霧 &amp; 流縈】：大學師生、炮友關係"><span class="pending">尚未整理完畢，敬請期待！</span><span class="names">海霧 &amp; 流縈</span><span class="tags"><span class="chip">大學師生</span><span class="chip">炮友關係</span></span></div><div class="card mini" data-search="【杜鳶元 &amp; 贊娜．懷特】：哈利波特OC、純愛"><span class="pending">尚未整理完畢，敬請期待！</span><span class="names">杜鳶元 &amp; 贊娜．懷特</span><span class="tags"><span class="chip">哈利波特OC</span><span class="chip">純愛</span></span></div></div><hr id="313a4d02-e2e8-80e6-af31-f199fcaba838"/></section>
+</main>
+
+<div id="stars" aria-hidden="true"></div>
+<canvas id="fx" aria-hidden="true"></canvas><div id="fx-desat" aria-hidden="true"></div><div id="fx-sand" aria-hidden="true"></div>
+<footer>✦ 共構總集篇 ✦ ・ 感謝所有共構的寶貝們與繪師們</footer>
+<button id="totop" aria-label="回到頂端">↑</button>
+
+<script>
+(function(){
+  var cards=[].slice.call(document.querySelectorAll('.card'));
+  var q=document.getElementById('q'), count=document.getElementById('count');
+  function ancestors(el){var a=[];while(el=el.parentElement){if(el.tagName==='DETAILS')a.push(el)}return a}
+  // which world each card belongs to
+  var world='';
+  document.querySelectorAll('h2.world-title, .card').forEach(function(el){
+    if(el.tagName==='H2') world=el.textContent.replace('✦','').trim();
+    else el.setAttribute('data-world',world);
+  });
+  var results=document.getElementById('results'), hits=[], active=-1;
+  function esc(t){return t.replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  function mark(t,v){var i=t.toLowerCase().indexOf(v); if(i<0) return esc(t); return esc(t.slice(0,i))+'<b>'+esc(t.slice(i,i+v.length))+'</b>'+esc(t.slice(i+v.length))}
+  function render(v){
+    if(!v){results.hidden=true;results.innerHTML='';return}
+    if(!hits.length){results.innerHTML='<div class="r-empty">找不到相關角色，換個關鍵字試試？</div>';results.hidden=false;return}
+    results.innerHTML=hits.slice(0,30).map(function(c,i){
+      var name=(c.querySelector('.names')||c).textContent.trim();
+      var tags=[].map.call(c.querySelectorAll('.chip'),function(x){return x.textContent}).join('、');
+      var star=c.classList.contains('star')?'<span class="r-star">★</span>':'';
+      var pend=c.classList.contains('mini')?'<span class="r-pend">尚未整理</span>':'';
+      return '<button type="button" class="r-item'+(i===active?' on':'')+'" data-i="'+i+'">'+
+        '<span class="r-top">'+star+'<span class="r-name">'+mark(name,v)+'</span>'+pend+'<span class="r-world">'+esc(c.getAttribute('data-world')||'')+'</span></span>'+
+        '<span class="r-tags">'+mark(tags,v)+'</span></button>';
+    }).join('')+(hits.length>30?'<div class="r-empty">還有 '+(hits.length-30)+' 組，請再輸入更多字縮小範圍</div>':'');
+    results.hidden=false;
+  }
+  function jumpTo(c){
+    results.hidden=true;
+    cards.forEach(function(x){x.classList.remove('hidden')}); count.textContent='';
+    ancestors(c).forEach(function(a){a.open=true});
+    if(c.tagName==='DETAILS') c.open=true;
+    setTimeout(function(){
+      c.scrollIntoView({behavior:'smooth',block:'center'});
+      c.classList.remove('flash'); void c.offsetWidth; c.classList.add('flash');
+    },30);
+  }
+  q.addEventListener('input',function(){
+    var v=q.value.trim().toLowerCase(); active=-1;
+    hits=v?cards.filter(function(c){return ((c.getAttribute('data-search')||'')+' '+c.textContent+' '+(c.getAttribute('data-world')||'')).toLowerCase().indexOf(v)>-1}):[];
+    cards.forEach(function(c){c.classList.toggle('hidden',!!v&&hits.indexOf(c)<0)});
+    hits.forEach(function(c){ancestors(c).forEach(function(a){a.open=true})});
+    count.textContent=v?('找到 '+hits.length+' 組角色，點選結果可直接跳過去'):'';
+    render(v);
+  });
+  q.addEventListener('focus',function(){ if(q.value.trim()) render(q.value.trim().toLowerCase()); });
+  q.addEventListener('keydown',function(e){
+    if(results.hidden||!hits.length) return;
+    var n=Math.min(hits.length,30);
+    if(e.key==='ArrowDown'){e.preventDefault();active=(active+1)%n;render(q.value.trim().toLowerCase());}
+    else if(e.key==='ArrowUp'){e.preventDefault();active=(active-1+n)%n;render(q.value.trim().toLowerCase());}
+    else if(e.key==='Enter'){e.preventDefault();jumpTo(hits[active<0?0:active]);q.blur();}
+    else if(e.key==='Escape'){results.hidden=true;}
+    var on=results.querySelector('.on'); if(on) on.scrollIntoView({block:'nearest'});
+  });
+  results.addEventListener('click',function(e){var b=e.target.closest('.r-item'); if(b) jumpTo(hits[+b.getAttribute('data-i')]);});
+  document.addEventListener('click',function(e){ if(!e.target.closest('.tools')) results.hidden=true; });
+  document.getElementById('openAll').onclick=function(){document.querySelectorAll('details').forEach(function(d){d.open=true})};
+  document.getElementById('closeAll').onclick=function(){document.querySelectorAll('details').forEach(function(d){d.open=false})};
+  // jump links open the target's parents
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(){
+    var t=document.querySelector(a.getAttribute('href')); if(t) ancestors(t).forEach(function(d){d.open=true});
+  })});
+  // space mode first, then the dialogue lines slide in one by one
+  var lines=[].slice.call(document.querySelectorAll('.line')), dark=false, seen=[], timer=null, failsafe=null;
+  function reveal(){
+    if(!dark||timer) return;
+    var next=lines.filter(function(l){return seen.indexOf(l)>-1&&!l.classList.contains('in')})[0];
+    if(!next) return;
+    next.classList.add('in');
+    timer=setTimeout(function(){timer=null;reveal()},650);
+  }
+  function resetLines(){
+    if(!dark&&!failsafe) return;
+    clearTimeout(timer); clearTimeout(failsafe); timer=null; failsafe=null; dark=false; seen=[];
+    lines.forEach(function(l){ l.classList.remove('in'); });
+    if(lo) document.querySelectorAll('.lw').forEach(function(w){ lo.unobserve(w); lo.observe(w); });
+  }
+  var lo=null;
+  function showAll(){ lines.forEach(function(l){ if(seen.indexOf(l)<0) seen.push(l); }); reveal(); }
+  if('IntersectionObserver' in window){
+    lo=new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        var l=e.target.querySelector('.line');
+        if(e.isIntersecting&&seen.indexOf(l)<0){ seen.push(l); lo.unobserve(e.target); }
+      });
+      reveal();
+    },{threshold:0.5});
+    document.querySelectorAll('.lw').forEach(function(w){lo.observe(w)});
+    var bureau=document.getElementById('bureau'), th=[];
+    for(var i=0;i<=20;i++) th.push(i/20);
+    var so=new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        var on=e.isIntersecting&&e.intersectionRatio>=0.3;
+        document.body.classList.toggle('space',on);
+        if(!on){ document.body.classList.remove('warp'); resetLines(); return; }
+        if(!dark&&!failsafe){
+          failsafe=setTimeout(function(){ dark=true; reveal(); failsafe=setTimeout(showAll,3500); },900);
+        }
+      });
+    },{threshold:th});
+    if(bureau) so.observe(bureau);
+  } else { lines.forEach(function(l){l.classList.add('in')}); }
+
+  // Q&A
+  var ans=document.getElementById('ans'), bubble=document.querySelector('.bubble');
+  document.querySelectorAll('.ask').forEach(function(b){
+    b.addEventListener('click',function(){
+      document.querySelectorAll('.ask').forEach(function(x){x.classList.remove('on')});
+      b.classList.add('on');
+      var t=document.getElementById('ans'+b.getAttribute('data-i'));
+      ans.innerHTML=''; ans.appendChild(t.content.cloneNode(true));
+      ans.querySelectorAll('a[href^="http"]').forEach(function(a){a.target='_blank';a.rel='noopener'});
+      ans.classList.remove('fade'); void ans.offsetWidth; ans.classList.add('fade');
+      var r=bubble.getBoundingClientRect();
+      if(r.top<60||r.bottom>innerHeight) bubble.scrollIntoView({behavior:'smooth',block:'center'});
+    });
+  });
+
+  // 請出發吧
+  var go=document.getElementById('go');
+  if(go) go.addEventListener('click',function(){
+    go.classList.remove('shake'); void go.offsetWidth; go.classList.add('shake');
+    document.body.classList.add('warp');
+    document.getElementById('go-hint').classList.add('show');
+  });
+
+  // hearts
+  var th=document.getElementById('thanks');
+  if(th) th.addEventListener('click',function(){
+    var r=th.getBoundingClientRect();
+    for(var i=0;i<8;i++){
+      var h=document.createElement('span'); h.className='fh'; h.textContent='♥';
+      h.style.left=(r.left+r.width/2+(Math.random()-.5)*r.width*.6)+'px';
+      h.style.top=(r.top+r.height/2)+'px';
+      h.style.setProperty('--dx',((Math.random()-.5)*90)+'px');
+      h.style.setProperty('--dy',(70+Math.random()*80)+'px');
+      h.style.setProperty('--s',(12+Math.random()*10)+'px');
+      h.style.animationDelay=(Math.random()*0.15)+'s';
+      document.body.appendChild(h);
+      setTimeout((function(n){return function(){n.remove()}})(h),1500);
+    }
+  });
+
+  // ---- world background effects ----
+  (function(){
+    var cv=document.getElementById('fx'); if(!cv||!cv.getContext) return;
+    var ctx=cv.getContext('2d'), desat=document.getElementById('fx-desat'), sand=document.getElementById('fx-sand');
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var W=0,H=0,DPR=1, R=Math.random, PI2=Math.PI*2;
+    function size(){DPR=Math.min(2,window.devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0);}
+    size(); addEventListener('resize',size);
+    var secs=[].slice.call(document.querySelectorAll('section.world'));
+    function mob(){return W<700}
+    function margin(){return Math.max(70,(W-1000)/2+50)}
+    function sideX(){var m=margin();return R()<.5?R()*m:W-R()*m}
+    function n(a,b){return mob()?b:a}
+
+    var FX={
+      coc:{init:function(t){var p=[];for(var i=0;i<n(20,11);i++)p.push(this.puff(true));return{p:p,eyes:[],next:t+1.2}},
+        puff:function(first){var r=90+R()*160;return{x:sideX(),y:first?R()*H:H+r,r:r,vy:-(10+R()*18),vx:(R()-.5)*10,a:.07+R()*.08,ph:R()*6}},
+        eye:function(t){var sz=n(26,18)+R()*16;return{x:sideX(),y:H*(.12+R()*.76),s:sz,born:t,life:9+R()*7,blink:2.6+R()*2.2,ph:R()*6,look:(R()-.5)*.5}},
+        draw:function(s,t,dt,al){
+          var g=ctx.createRadialGradient(W/2,H/2,Math.min(W,H)*.35,W/2,H/2,Math.max(W,H)*.78);
+          g.addColorStop(0,'rgba(40,30,80,0)');g.addColorStop(1,'rgba(36,26,74,'+(.26*al)+')');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+          for(var i=0;i<s.p.length;i++){var q=s.p[i];q.y+=q.vy*dt;q.x+=(q.vx+Math.sin(t*.6+q.ph)*6)*dt;
+            if(q.y<-q.r){s.p[i]=this.puff(false);continue}
+            var f=ctx.createRadialGradient(q.x,q.y,0,q.x,q.y,q.r);f.addColorStop(0,'rgba(58,44,110,'+(q.a*al)+')');f.addColorStop(.6,'rgba(70,90,130,'+(q.a*.5*al)+')');f.addColorStop(1,'rgba(70,90,130,0)');
+            ctx.fillStyle=f;ctx.beginPath();ctx.arc(q.x,q.y,q.r,0,PI2);ctx.fill();}
+          // eyes in the mist
+          if(t>s.next&&s.eyes.length<n(4,2)){s.eyes.push(this.eye(t));s.next=t+2.5+R()*4}
+          for(i=s.eyes.length-1;i>=0;i--){var e=s.eyes[i],age=t-e.born;if(age>e.life){s.eyes.splice(i,1);continue}
+            var fade=Math.min(1,age/2.2,(e.life-age)/2)*al,w=e.s,h=w*.42;
+            var halo=ctx.createRadialGradient(e.x,e.y,0,e.x,e.y,w*2.4);halo.addColorStop(0,'rgba(30,22,62,'+(.55*fade)+')');halo.addColorStop(1,'rgba(30,22,62,0)');
+            ctx.fillStyle=halo;ctx.beginPath();ctx.arc(e.x,e.y,w*2.4,0,PI2);ctx.fill();
+            // slow blink: open most of the time, eased close
+            var c=((t+e.ph)%e.blink)/e.blink,open=c<.82?1:Math.abs(Math.cos((c-.82)/.18*Math.PI));open=Math.max(.06,open);
+            ctx.save();ctx.translate(e.x,e.y);ctx.strokeStyle='rgba(255,255,255,'+(.92*fade)+')';ctx.lineWidth=1.8;ctx.lineCap='round';
+            ctx.beginPath();ctx.moveTo(-w,0);ctx.quadraticCurveTo(0,-h*2*open,w,0);ctx.quadraticCurveTo(0,h*2*open,-w,0);ctx.stroke();
+            if(open>.35){ctx.save();ctx.beginPath();ctx.moveTo(-w,0);ctx.quadraticCurveTo(0,-h*2*open,w,0);ctx.quadraticCurveTo(0,h*2*open,-w,0);ctx.clip();
+              ctx.beginPath();ctx.arc(e.look*w+Math.sin(t*.4+e.ph)*w*.12,0,h*.75,0,PI2);ctx.stroke();
+              ctx.fillStyle='rgba(255,255,255,'+(.9*fade)+')';ctx.beginPath();ctx.arc(e.look*w+Math.sin(t*.4+e.ph)*w*.12,0,h*.28,0,PI2);ctx.fill();ctx.restore()}
+            else{ctx.beginPath();ctx.moveTo(-w*.6,h*.35);ctx.lineTo(-w*.75,h*.8);ctx.moveTo(0,h*.45);ctx.lineTo(0,h*.95);ctx.moveTo(w*.6,h*.35);ctx.lineTo(w*.75,h*.8);ctx.globalAlpha=Math.max(0,(.35-open)/.3);ctx.stroke();ctx.globalAlpha=1}
+            ctx.restore()}
+        }},
+      glitch:{init:function(){return{tr:[],next:0}},
+        ecg:function(u){var p=u%190,y=0;
+          y+= -5*Math.exp(-Math.pow((p-30)/9,2));               // P
+          y+= 6*Math.exp(-Math.pow((p-70)/3,2));                // Q
+          y+= -34*Math.exp(-Math.pow((p-77)/3.2,2));            // R
+          y+= 11*Math.exp(-Math.pow((p-84)/3.4,2));             // S
+          y+= -9*Math.exp(-Math.pow((p-125)/13,2));             // T
+          return y},
+        draw:function(s,t,dt,al){
+          s.next-=dt;if(s.next<=0){var left=R()<.5;s.tr.push({y:H*(.1+R()*.8),dir:left?1:-1,x0:left?-40:W+40,head:0,sp:420+R()*260,off:R()*190,amp:.8+R()*.5});s.next=.7+R()*1.1}
+          ctx.save();ctx.lineCap='round';ctx.lineJoin='round';
+          for(var i=s.tr.length-1;i>=0;i--){var r=s.tr[i];r.head+=r.sp*dt;var trail=320;if(r.head-trail>W+80){s.tr.splice(i,1);continue}
+            var from=Math.max(0,r.head-trail),self=this,seg=8;
+            for(var u=from;u<r.head;u+=seg){var u2=Math.min(r.head,u+seg),k=(u-from)/trail;
+              var x1=r.x0+r.dir*u,x2=r.x0+r.dir*u2,y1=r.y+self.ecg(u+r.off)*r.amp,y2=r.y+self.ecg(u2+r.off)*r.amp;
+              ctx.strokeStyle='rgba(70,175,255,'+(k*.85*al)+')';ctx.lineWidth=2.2;ctx.shadowColor='#5cc0ff';ctx.shadowBlur=10;
+              ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke()}
+            var hx=r.x0+r.dir*r.head,hy=r.y+this.ecg(r.head+r.off)*r.amp;ctx.shadowBlur=14;ctx.fillStyle='rgba(225,245,255,'+al+')';ctx.beginPath();ctx.arc(hx,hy,2.6,0,PI2);ctx.fill();ctx.shadowBlur=0}
+          ctx.restore()}},
+      lucid:{init:function(t){var b=[];for(var i=0;i<n(16,9);i++){var left=i%2==0,r=R()<.3?36+R()*30:7+R()*20;
+          b.push({x:left?-r:W+r,y:R()*H,r:r,vx:(left?1:-1)*(14+R()*22),vy:(R()-.5)*16,born:t+i*.25})}return{b:b}},
+        draw:function(s,t,dt,al){var b=s.b,i,j;
+          for(i=0;i<b.length;i++){var p=b[i];if(t<p.born)continue;p.x+=p.vx*dt;p.y+=p.vy*dt;
+            p.vx+=(-p.vx*0.02)*dt; // tiny drag
+            if(Math.abs(p.vx)<6)p.vx+=(p.vx<0?-1:1)*2*dt;
+            if(p.y<p.r){p.y=p.r;p.vy=Math.abs(p.vy)}if(p.y>H-p.r){p.y=H-p.r;p.vy=-Math.abs(p.vy)}
+            if(p.x>W+p.r+40){p.x=-p.r;}if(p.x<-p.r-40){p.x=W+p.r}}
+          for(i=0;i<b.length;i++)for(j=i+1;j<b.length;j++){var a=b[i],c=b[j];if(t<a.born||t<c.born)continue;
+            var dx=c.x-a.x,dy=c.y-a.y,d=Math.sqrt(dx*dx+dy*dy),m=a.r+c.r;
+            if(d>0&&d<m){var nx=dx/d,ny=dy/d,ov=(m-d)/2;a.x-=nx*ov;a.y-=ny*ov;c.x+=nx*ov;c.y+=ny*ov;
+              var ma=a.r*a.r,mc=c.r*c.r,va=a.vx*nx+a.vy*ny,vc=c.vx*nx+c.vy*ny;
+              if(va-vc>0){var na=(va*(ma-mc)+2*mc*vc)/(ma+mc),nc=(vc*(mc-ma)+2*ma*va)/(ma+mc);
+                a.vx+=(na-va)*nx;a.vy+=(na-va)*ny;c.vx+=(nc-vc)*nx;c.vy+=(nc-vc)*ny;}}}
+          for(i=0;i<b.length;i++){var q=b[i];if(t<q.born)continue;var k=Math.min(1,(t-q.born)/.8)*al,r=q.r*(.4+.6*Math.min(1,(t-q.born)/.8));
+            var g=ctx.createRadialGradient(q.x-r*.3,q.y-r*.3,r*.1,q.x,q.y,r);
+            g.addColorStop(0,'rgba(255,248,252,'+(.28*k)+')');g.addColorStop(.7,'rgba(255,200,226,'+(.1*k)+')');g.addColorStop(1,'rgba(255,175,212,'+(.2*k)+')');
+            ctx.fillStyle=g;ctx.beginPath();ctx.arc(q.x,q.y,r,0,PI2);ctx.fill();
+            ctx.strokeStyle='rgba(255,170,210,'+(.38*k)+')';ctx.lineWidth=1.1;ctx.stroke();
+            ctx.strokeStyle='rgba(255,255,255,'+(.8*k)+')';ctx.lineWidth=1.6;ctx.beginPath();ctx.arc(q.x,q.y,r*.68,Math.PI*1.1,Math.PI*1.45);ctx.stroke();}
+        }},
+      goy:{init:function(t){var v=[],count=n(10,6);
+          for(var i=0;i<count;i++){var left=i%2==0,len=Math.min(n(340,150),margin()*1.5+60)*(.7+R()*.5),
+            N=46,ang=left?(-.15-R()*.5):(Math.PI+.15+R()*.5),x=left?-4:W+4,y=H*(.12+.8*((i>>1)+R()*.6)/(count/2)),pts=[[x,y]];
+            for(var k=1;k<=N;k++){ang+=(R()-.5)*.32+(left?-.012:.012);x+=Math.cos(ang)*len/N;y+=Math.sin(ang)*len/N;pts.push([x,y])}
+            var fl=[N];if(R()<.7)fl.push(18+((R()*16)|0));
+            v.push({pts:pts,start:t+R()*.8,dur:2.2+R()*1.4,ph:R()*6,left:left,fl:fl,hue:R()<.5?340:R()<.5?45:290})}
+          return{v:v}},
+        draw:function(s,t,dt,al){ctx.save();ctx.lineCap='round';
+          s.v.forEach(function(v){var g=Math.max(0,Math.min(1,(t-v.start)/v.dur));if(!g)return;var N=v.pts.length-1,upto=Math.max(1,Math.floor(N*(1-Math.pow(1-g,2))));
+            var P=v.pts.map(function(p,i){var sw=Math.sin(t*1.3+v.ph+i*.12)*i*.18;return[p[0],p[1]+sw]});
+            ctx.strokeStyle='rgba(84,128,62,'+(.85*al)+')';
+            for(var i=1;i<=upto;i++){ctx.lineWidth=Math.max(1,3.6*(1-i/N)+.6);ctx.beginPath();ctx.moveTo(P[i-1][0],P[i-1][1]);ctx.lineTo(P[i][0],P[i][1]);ctx.stroke()}
+            for(i=3;i<upto;i+=3){var a=Math.atan2(P[i][1]-P[i-1][1],P[i][0]-P[i-1][0])+((i/3)%2?1:-1)*1.05;
+              ctx.save();ctx.translate(P[i][0],P[i][1]);ctx.rotate(a+Math.sin(t*1.6+i)*.15);ctx.fillStyle='rgba(118,170,84,'+(.8*al)+')';
+              ctx.beginPath();ctx.ellipse(7,0,8,3.6,0,0,PI2);ctx.fill();ctx.restore()}
+            v.fl.forEach(function(fi){if(upto<fi)return;var k=Math.min(1,(upto-fi+4)/6),p=P[Math.min(fi,upto)],r=7*k;
+              ctx.save();ctx.translate(p[0],p[1]);ctx.rotate(t*.3+v.ph);
+              for(var q=0;q<5;q++){ctx.rotate(PI2/5);ctx.fillStyle='hsla('+v.hue+',75%,'+(fi===N?'78%':'85%')+','+(.92*al)+')';ctx.beginPath();ctx.ellipse(r,0,r*.95,r*.6,0,0,PI2);ctx.fill()}
+              ctx.fillStyle='rgba(245,200,70,'+al+')';ctx.beginPath();ctx.arc(0,0,r*.45,0,PI2);ctx.fill();ctx.restore()});
+          });ctx.restore()}},
+      caelum:{init:function(t){var p=[];for(var i=0;i<n(46,26);i++)p.push({x:R()*W,y:R()*H,vx:(R()-.5)*14,vy:(R()-.5)*14});return{p:p,t0:t}},
+        draw:function(s,t,dt,al){var g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'rgba(110,190,255,'+(.55*al)+')');g.addColorStop(1,'rgba(220,240,255,'+(.4*al)+')');
+          ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+          var build=Math.min(1,(t-s.t0)/3.5),maxd=150*build,p=s.p,i,j;
+          for(i=0;i<p.length;i++){var a=p[i];a.x+=a.vx*dt;a.y+=a.vy*dt;if(a.x<0||a.x>W)a.vx*=-1;if(a.y<0||a.y>H)a.vy*=-1}
+          ctx.lineWidth=1;
+          for(i=0;i<p.length;i++)for(j=i+1;j<p.length;j++){var dx=p[i].x-p[j].x,dy=p[i].y-p[j].y,d=Math.sqrt(dx*dx+dy*dy);
+            if(d<maxd){ctx.strokeStyle='rgba(255,255,255,'+((1-d/maxd)*.75*al)+')';ctx.beginPath();ctx.moveTo(p[i].x,p[i].y);ctx.lineTo(p[j].x,p[j].y);ctx.stroke()}}
+          for(i=0;i<p.length;i++){var tw=.6+.4*Math.sin(t*2+i);ctx.fillStyle='rgba(255,255,255,'+(.95*al*tw)+')';ctx.shadowColor='#bfe6ff';ctx.shadowBlur=10;
+            ctx.beginPath();ctx.arc(p[i].x,p[i].y,2.2,0,PI2);ctx.fill()}ctx.shadowBlur=0}},
+      chaos:{init:function(){return{bands:[],next:0}},
+        draw:function(s,t,dt,al){
+          ctx.fillStyle='rgba(255,0,90,'+(.05*al)+')';ctx.fillRect(0,0,margin()*.9,H);ctx.fillStyle='rgba(0,230,255,'+(.05*al)+')';ctx.fillRect(W-margin()*.9,0,margin()*.9,H);
+          s.next-=dt;if(s.next<=0){var k=1+((R()*4)|0);for(var i=0;i<k;i++)s.bands.push({y:R()*H,h:3+R()*36,off:(R()-.5)*30,life:.08+R()*.18,c:R()});s.next=.15+R()*.6}
+          for(i=s.bands.length-1;i>=0;i--){var b=s.bands[i];b.life-=dt;if(b.life<=0){s.bands.splice(i,1);continue}
+            ctx.fillStyle='rgba(255,40,110,'+(.16*al)+')';ctx.fillRect(b.off,b.y,W,b.h);
+            ctx.fillStyle='rgba(0,240,255,'+(.16*al)+')';ctx.fillRect(-b.off,b.y+2,W,b.h);
+            if(b.c<.4){ctx.fillStyle='rgba(30,30,40,'+(.12*al)+')';ctx.fillRect(0,b.y+b.h,W,2)}}
+          ctx.fillStyle='rgba(0,0,0,'+(.035*al)+')';for(var y=(t*40)%4;y<H;y+=4)ctx.fillRect(0,y,W,1);
+        }},
+      myth:{init:function(){var sp=[];for(var i=0;i<n(36,20);i++)sp.push({x:R()*W,y:R()*H,ph:R()*6,sp:.8+R()*1.6});return{sp:sp}},
+        draw:function(s,t,dt,al){var h=(t*25)%360,pulse=.75+.25*Math.sin(t*1.2);
+          var g=ctx.createLinearGradient(0,0,W,H);
+          for(var i=0;i<=6;i++)g.addColorStop(i/6,'hsla('+((h+i*60)%360)+',95%,72%,'+(.14*al*pulse)+')');
+          ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+          s.sp.forEach(function(p){var a=Math.max(0,Math.sin(t*p.sp+p.ph));ctx.fillStyle='hsla('+((h+p.x/W*360)%360)+',100%,88%,'+(a*.9*al)+')';
+            ctx.beginPath();var r=1+a*2.4;ctx.moveTo(p.x,p.y-r*2.2);ctx.lineTo(p.x+r*.6,p.y);ctx.lineTo(p.x,p.y+r*2.2);ctx.lineTo(p.x-r*.6,p.y);ctx.fill();
+            ctx.beginPath();ctx.moveTo(p.x-r*2.2,p.y);ctx.lineTo(p.x,p.y+r*.6);ctx.lineTo(p.x+r*2.2,p.y);ctx.lineTo(p.x,p.y-r*.6);ctx.fill()})}},
+      lirzen:{init:function(){var d=[];for(var i=0;i<n(90,50);i++)d.push({x:R()*W,y:R()*H,v:30+R()*70,s:.6+R()*1.8,ph:R()*6});return{d:d}},
+        draw:function(s,t,dt,al){ctx.fillStyle='rgba(205,175,125,'+(.16*al)+')';ctx.fillRect(0,0,W,H);
+          var g=ctx.createLinearGradient(0,H*.55,0,H);g.addColorStop(0,'rgba(190,150,95,0)');g.addColorStop(1,'rgba(190,150,95,'+(.25*al)+')');ctx.fillStyle=g;ctx.fillRect(0,H*.55,W,H*.45);
+          s.d.forEach(function(p){p.x+=p.v*dt;p.y+=Math.sin(t*1.5+p.ph)*8*dt;if(p.x>W+5){p.x=-5;p.y=R()*H}
+            ctx.fillStyle='rgba(150,115,70,'+(.5*al)+')';ctx.fillRect(p.x,p.y,p.s*2.2,p.s)})}},
+      valyrian:{init:function(){return{r:[],next:0}},
+        draw:function(s,t,dt,al){s.next-=dt;if(s.next<=0){s.r.push({x:sideX(),y:R()*H,age:0,max:110+R()*150,dur:3.4+R()*1.6});s.next=.45+R()*.6}
+          ctx.lineWidth=1.7;
+          for(var i=s.r.length-1;i>=0;i--){var q=s.r[i];q.age+=dt;var f=q.age/q.dur;if(f>=1){s.r.splice(i,1);continue}
+            for(var k=0;k<3;k++){var ff=f-k*.13;if(ff<=0)continue;var rr=q.max*ff,a=(1-ff)*.8*al;
+              ctx.strokeStyle='rgba(60,150,190,'+a+')';ctx.beginPath();ctx.ellipse(q.x,q.y,rr,rr*.55,0,0,PI2);ctx.stroke()}}}}
+    };
+
+    var cur=null,cs=null,prev=null,ps=null,mix=1,last=0,running=false;
+    function pick(){var c=H*.5;for(var i=0;i<secs.length;i++){var r=secs[i].getBoundingClientRect();if(r.top<c&&r.bottom>c){var f=secs[i].getAttribute('data-fx');return FX[f]?f:null}}return null}
+    function frame(now){var t=now/1000,dt=Math.min(.05,(now-last)/1000);last=now;
+      var want=pick();
+      if(want!==cur){prev=cur;ps=cs;cur=want;cs=cur?FX[cur].init(t):null;mix=0}
+      mix=Math.min(1,mix+dt/.9);
+      ctx.clearRect(0,0,W,H);
+      if(prev&&ps&&mix<1)FX[prev].draw(ps,t,dt,1-mix);
+      if(cur&&cs)FX[cur].draw(cs,t,dt,mix);
+      var d=(cur==='lirzen'?mix:0)+(prev==='lirzen'&&mix<1?1-mix:0);
+      desat.style.opacity=(d*.65).toFixed(3);sand.style.opacity=(d*.35).toFixed(3);
+      if(!cur&&mix>=1){running=false;ctx.clearRect(0,0,W,H);return}
+      requestAnimationFrame(frame)}
+    function kick(){if(!running){running=true;last=performance.now();requestAnimationFrame(frame)}}
+    addEventListener('scroll',kick,{passive:true});kick();
+  })();
+
+  var tt=document.getElementById('totop');
+  window.addEventListener('scroll',function(){tt.classList.toggle('show',scrollY>600)},{passive:true});
+  tt.onclick=function(){scrollTo({top:0,behavior:'smooth'})};
+})();
+</script>
+</body>
+</html>
