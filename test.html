@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>平板測試</title>
+<style>
+:root{--bg:#f6f4ef;--card:#fff;--ink:#222;--mute:#6b6b6b;--ok:#1f9d55;--bad:#d64545;--wait:#b8860b;--line:#e3dfd6;--btn:#3b5bdb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 -apple-system,"PingFang TC","Noto Sans TC",sans-serif;padding:20px 16px 60px}
+main{max-width:640px;margin:0 auto}
+h1{font-size:26px;margin:4px 0 6px}
+p.lead{color:var(--mute);margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:0 0 14px}
+.card h2{font-size:19px;margin:0 0 4px;display:flex;align-items:center;gap:8px;justify-content:space-between}
+.card p{margin:4px 0 10px;color:var(--mute);font-size:16px}
+.chip{font-size:14px;padding:2px 10px;border-radius:99px;border:1px solid currentColor;white-space:nowrap}
+.wait{color:var(--wait)}.ok{color:var(--ok)}.bad{color:var(--bad)}
+button,.fbtn{font:inherit;background:var(--btn);color:#fff;border:0;border-radius:12px;padding:12px 18px;margin:4px 6px 4px 0;min-height:48px;cursor:pointer}
+button.sec{background:#e9e6dd;color:var(--ink)}
+button:disabled{opacity:.5}
+.row{display:flex;flex-wrap:wrap;align-items:center}
+.hide{display:none!important}
+video,img.th{max-width:100%;border-radius:10px;margin-top:8px;background:#000}
+img.th{max-height:200px}
+.note{font-size:15px;color:var(--mute)}
+#sum{white-space:pre-wrap;font-size:17px}
+.big{font-size:22px;font-weight:700}
+</style>
+</head>
+<body>
+<main>
+<h1>平板測試</h1>
+<p class="lead">照順序一項一項按，每項不到 10 秒。全部做完，最下面會有結果，截圖傳給發就好。</p>
+
+<section class="card" id="c1">
+  <h2>1. 聲音 <span class="chip wait" data-chip>待測</span></h2>
+  <p>先把<b>音量調到一半以上</b>，並確認<b>靜音開關沒開</b>（iPad 側邊或控制中心的小鈴鐺）。</p>
+  <div class="row"><button id="b1">播放聲音</button></div>
+  <div class="row hide" id="a1"><span>有聽到嗎？</span>
+    <button class="sec" data-yes>有</button><button class="sec" data-no>沒有</button></div>
+</section>
+
+<section class="card" id="c2">
+  <h2>2. 錄影功能 <span class="chip wait" data-chip>待測</span></h2>
+  <p>按下後會錄 3 秒的測試動畫，錄完會自動播放。過程中請<b>不要切換到別的 App</b>。</p>
+  <div class="row"><button id="b2">開始錄影測試</button></div>
+  <div class="note" id="r2"></div>
+  <div id="cvbox" class="row"></div>
+  <div id="d2" class="note hide" style="white-space:pre-wrap;color:#222;margin-top:8px"></div>
+  <video id="v2" class="hide" controls playsinline></video>
+  <div class="row hide" id="a2"><span>有看到畫面、也有聲音嗎？</span>
+    <button class="sec" data-yes>有</button><button class="sec" data-no>沒有</button></div>
+</section>
+
+<section class="card" id="c3">
+  <h2>3. 選照片 <span class="chip wait" data-chip>待測</span></h2>
+  <p>按下後選一張相簿的照片（任何一張都行，只在這台平板上看，不會上傳）。</p>
+  <div class="row"><label class="fbtn">選一張照片<input type="file" id="f3" accept="image/*" hidden></label></div>
+  <img id="i3" class="th hide" alt="">
+  <div class="note" id="r3"></div>
+</section>
+
+<section class="card" id="c4">
+  <h2>4. 記住進度 <span class="chip wait" data-chip>待測</span></h2>
+  <p>測試這個瀏覽器能不能存資料。請<b>不要用無痕模式</b>。</p>
+  <div class="row"><button id="b4">測試</button></div>
+  <div class="note" id="r4"></div>
+</section>
+
+<section class="card" id="c5">
+  <h2>5. 電量 <span class="chip wait" data-chip>待測</span></h2>
+  <p>出門前請<b>充滿電</b>，並帶行動電源和充電線。</p>
+  <div class="row"><span>都準備好了嗎？</span>
+    <button class="sec" data-yes>好了</button><button class="sec" data-no>還沒</button></div>
+</section>
+
+<section class="card">
+  <h2>結果</h2>
+  <div id="sum" class="big">還沒測完喔～</div>
+  <div class="note" id="env"></div>
+</section>
+</main>
+
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const state={};
+function setChip(card,s,txt){const c=$(card).querySelector('[data-chip]');c.className='chip '+s;c.textContent=txt}
+function mark(n,ok,why){state[n]={ok,why:why||''};setChip('c'+n,ok?'ok':'bad',ok?'通過':'有問題');summary()}
+function yesno(n,onNo){const box=$('c'+n);box.querySelector('[data-yes]').onclick=()=>mark(n,true);box.querySelector('[data-no]').onclick=()=>mark(n,false,onNo||'')}
+const NAMES={1:'聲音',2:'錄影',3:'選照片',4:'記住進度',5:'電量'};
+function summary(){
+  const done=Object.keys(state).length;
+  if(done<5){$('sum').textContent='還沒測完喔～（'+done+'/5）';return}
+  const bad=Object.entries(state).filter(([k,v])=>!v.ok);
+  if(!bad.length){$('sum').textContent='✅ 全部通過！\n可以截圖傳給發了～';$('sum').style.color='var(--ok)'}
+  else{$('sum').textContent='⚠️ 有 '+bad.length+' 項有問題：\n'+bad.map(([k,v])=>'・'+NAMES[k]+(v.why?'（'+v.why+'）':'')).join('\n')+'\n請截圖傳給發。';$('sum').style.color='var(--bad)'}
+}
+$('env').textContent='裝置資訊：'+navigator.userAgent.replace(/\s+/g,' ').slice(0,140);
+
+/* 1 sound */
+let AC=null;
+function ctx(){if(!AC){const A=window.AudioContext||window.webkitAudioContext;AC=new A()}if(AC.state==='suspended')AC.resume();return AC}
+function beep(ac,dest,t0){
+  [[523,0],[659,.25],[784,.5]].forEach(([f,dt])=>{
+    const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=f;
+    g.gain.setValueAtTime(0.0001,t0+dt);g.gain.exponentialRampToValueAtTime(.4,t0+dt+.02);g.gain.exponentialRampToValueAtTime(.0001,t0+dt+.22);
+    o.connect(g);g.connect(dest);o.start(t0+dt);o.stop(t0+dt+.25)});
+}
+$('b1').onclick=()=>{try{const ac=ctx();beep(ac,ac.destination,ac.currentTime+.05);$('a1').classList.remove('hide')}catch(e){mark(1,false,'無法播放：'+e.message)}};
+yesno(1,'沒聽到，請檢查音量和靜音開關');
+
+/* 2 recording */
+const TYPES=['video/mp4;codecs=avc1.42E01E,mp4a.40.2','video/mp4','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'];
+function pickType(){return TYPES.find(t=>MediaRecorder.isTypeSupported(t))||''}
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+async function runRec(cfg){
+  const cv=document.createElement('canvas');cv.width=360;cv.height=640;
+  if(cfg.attach){cv.style.cssText='width:90px;height:160px;border-radius:8px;margin:6px 6px 0 0';$('cvbox').appendChild(cv)}
+  const g=cv.getContext('2d');
+  const stream=cv.captureStream(30);
+  if(cfg.audio){const ac=ctx(),dest=ac.createMediaStreamDestination();beep(ac,dest,ac.currentTime+.1);dest.stream.getAudioTracks().forEach(t=>stream.addTrack(t))}
+  const mt=cfg.mime==='auto'?pickType():(cfg.mime||'');
+  const opts={};if(mt)opts.mimeType=mt;if(cfg.bps)opts.videoBitsPerSecond=6e6;
+  const rec=new MediaRecorder(stream,opts);const chunks=[];
+  rec.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
+  const done=new Promise(r=>rec.onstop=r);
+  if(cfg.slice)rec.start(cfg.slice);else rec.start();
+  const t0=performance.now();let run=true;
+  (function draw(){const t=(performance.now()-t0)/1000;
+    g.fillStyle='#1b1f3b';g.fillRect(0,0,360,640);
+    g.fillStyle='#ffd166';g.beginPath();g.arc(180+Math.sin(t*3)*100,320+Math.cos(t*2)*150,50,0,7);g.fill();
+    g.fillStyle='#fff';g.font='bold 34px sans-serif';g.textAlign='center';g.fillText('測試中 '+t.toFixed(1)+'s',180,80);
+    if(run)requestAnimationFrame(draw)})();
+  await sleep(cfg.ms||3000);run=false;rec.stop();await done;
+  const blob=new Blob(chunks,{type:rec.mimeType||mt||'video/mp4'});
+  if(cv.parentNode)cv.parentNode.removeChild(cv);
+  return {blob,mime:rec.mimeType||mt||'(預設)'};
+}
+async function diagnose(){
+  const out=$('d2');out.classList.remove('hide');out.textContent='診斷中，請稍等約 12 秒，不要切換 App…\n';
+  const cfgs=[
+    ['無聲音／預設格式／畫布在畫面上',{attach:1,audio:0,mime:'',slice:0,ms:2000}],
+    ['無聲音／mp4／畫布在畫面上',{attach:1,audio:0,mime:'video/mp4',slice:0,ms:2000}],
+    ['有聲音／預設格式／畫布在畫面上',{attach:1,audio:1,mime:'',slice:0,ms:2000}],
+    ['有聲音／自動格式／分段500／畫布在畫面上',{attach:1,audio:1,mime:'auto',slice:500,bps:1,ms:2000}],
+    ['無聲音／預設格式／畫布不在畫面上',{attach:0,audio:0,mime:'',slice:0,ms:2000}],
+  ];
+  for(const [name,cfg] of cfgs){
+    try{const r=await runRec(cfg);out.textContent+=(r.blob.size?'✅ ':'❌ ')+name+'：'+Math.round(r.blob.size/1024)+' KB（'+r.mime+'）\n'}
+    catch(e){out.textContent+='❌ '+name+'：出錯 '+(e&&e.message||e)+'\n'}
+  }
+  out.textContent+='\n診斷完成。請把這一整頁截圖傳給發。';
+}
+$('b2').onclick=async()=>{
+  const btn=$('b2'),out=$('r2'),vid=$('v2');
+  vid.classList.add('hide');$('a2').classList.add('hide');$('d2').classList.add('hide');
+  if(!window.MediaRecorder||!HTMLCanvasElement.prototype.captureStream){mark(2,false,'這個瀏覽器不支援錄影，當天要改用螢幕錄影');out.textContent='不支援錄影功能。';return}
+  btn.disabled=true;out.textContent='錄影中…（3 秒）';
+  try{
+    const r=await runRec({attach:1,audio:1,mime:'',slice:0,ms:3000});
+    if(!r.blob.size){out.textContent='錄影失敗：錄出來是空的，開始自動診斷…';mark(2,false,'錄出來是空的');await diagnose();btn.disabled=false;return}
+    vid.src=URL.createObjectURL(r.blob);vid.classList.remove('hide');$('a2').classList.remove('hide');
+    out.textContent='錄好了（格式：'+r.mime+'，約 '+Math.round(r.blob.size/1024)+' KB）。請按播放看看。';
+    vid.play().catch(()=>{});
+  }catch(e){mark(2,false,'錄影出錯：'+(e&&e.message||e));out.textContent='錄影出錯：'+(e&&e.message||e);await diagnose()}
+  btn.disabled=false;
+};
+yesno(2,'錄出來沒畫面或沒聲音');
+
+/* 3 photo */
+$('f3').onchange=e=>{const f=e.target.files&&e.target.files[0];if(!f)return;
+  const url=URL.createObjectURL(f),im=$('i3');
+  im.onload=()=>{im.classList.remove('hide');$('r3').textContent='成功讀到照片（'+im.naturalWidth+'×'+im.naturalHeight+'）。';mark(3,true)};
+  im.onerror=()=>{$('r3').textContent='這張照片讀不出來，請換一張（若是 HEIC 之類的格式，請回報）。';mark(3,false,'讀不到照片')};
+  im.src=url};
+
+/* 4 storage */
+$('b4').onclick=()=>{
+  try{const k='tablet_test_'+Date.now();localStorage.setItem(k,'ok');const v=localStorage.getItem(k);localStorage.removeItem(k);
+    if(v==='ok'){$('r4').textContent='可以存取。';mark(4,true)}else throw new Error('讀回來不一樣');
+  }catch(e){$('r4').textContent='無法存取：'+e.message+'。請確認不是無痕模式。';mark(4,false,'無法存資料，可能是無痕模式')}};
+
+yesno(5,'電量還沒準備好');
+})();
+</script>
+</body>
+</html>
